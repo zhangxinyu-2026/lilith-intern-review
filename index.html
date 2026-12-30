@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>莉莉丝 42 个实习岗位数据看板 · 发行 / 战略 / 广告｜张芯语</title>
+<meta name="description" content="莉莉丝游戏实习招聘官网 42 个在招岗位的数据看板：城市、职能、届别结构、12 月发布节奏、技能关键词，以及 2028 届可投岗位的匹配筛选。">
+<meta name="theme-color" content="#0B0E12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23E5483F%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial,sans-serif%27 font-weight=%27800%27 font-size=%2715%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0B0E12; --panel:#11161C; --panel-2:#151B23; --line:#1F2731; --line-2:#2A3441;
+  --text:#E8EDF3; --text-2:#C3CCD8; --muted:#7E8A99;
+  --accent:#E5483F; --green:#3FB68B; --amber:#F2A03D; --blue:#5B8DEF; --violet:#8B93F8;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter","Noto Sans SC","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2A3441;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#3A4758}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{height:100vh;display:flex;flex-direction:column;min-width:0}
+.topbar{height:54px;flex:0 0 54px;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--line);background:#0E1217}
+.brand{display:flex;align-items:center;gap:10px;min-width:max-content}
+.brand-mark{width:28px;height:28px;border-radius:6px;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+.brand-txt b{display:block;font-size:14px;font-weight:700;letter-spacing:.01em;line-height:1.25}
+.brand-txt span{display:block;font-size:10px;color:var(--muted);line-height:1.3;font-family:var(--mono)}
+.tabs{display:flex;height:100%;align-items:stretch;overflow-x:auto;scrollbar-width:none;margin-left:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:none;color:var(--muted);padding:0 13px;cursor:pointer;position:relative;white-space:nowrap;font-size:13px}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--text);font-weight:600}
+.tabs button.on::after{content:"";position:absolute;left:13px;right:13px;bottom:-1px;height:2px;background:var(--accent)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ghost-btn{background:transparent;border:1px solid var(--line-2);color:var(--text-2);font-size:12px;padding:4px 10px;border-radius:5px;cursor:pointer;line-height:1.5;display:inline-flex;align-items:center;gap:4px}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column;gap:12px;padding:14px 20px 10px;min-height:0;min-width:0;overflow:auto}
+.view.on{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0;min-height:0;display:flex;flex-direction:column}
+.card-h{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.card-h h3{margin:0;font-size:13px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.card-h span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:6px;line-height:1.65}
+
+/* KPI */
+.kpis{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 14px;display:flex;flex-direction:column;gap:1px;min-width:0;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85}
+.kpi.g::before{background:var(--green)} .kpi.a::before{background:var(--amber)} .kpi.b::before{background:var(--blue)} .kpi.v::before{background:var(--violet)}
+.k-l{font-size:11px;color:var(--muted);line-height:1.45}
+.k-v{font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.25;font-family:var(--mono)}
+.k-v small{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px;letter-spacing:0}
+.k-v.acc{color:var(--accent)} .k-v.gr{color:var(--green)} .k-v.am{color:var(--amber)} .k-v.bl{color:var(--blue)}
+.k-s{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* overview layout */
+.ov-grid{flex:1 1 0;display:grid;grid-template-columns:1.05fr 1fr 1.25fr;gap:12px;min-height:212px}
+.ov-bot{flex:1.12 1 0;display:grid;grid-template-columns:1.25fr 1fr;gap:12px;min-height:190px}
+
+/* bar rows */
+.bars{display:flex;flex-direction:column;gap:8px;justify-content:center;flex:1}
+.bar-row{display:grid;grid-template-columns:66px 1fr 44px;gap:8px;align-items:center}
+.bar-row .bl{font-size:11.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .bt{height:19px;background:var(--panel-2);border-radius:3px;overflow:hidden;position:relative}
+.bar-row .bf{height:100%;border-radius:3px;background:linear-gradient(90deg,rgba(229,72,63,.92),rgba(229,72,63,.45));min-width:3px}
+.bar-row .bv{font-family:var(--mono);font-size:11.5px;color:var(--text-2);text-align:right}
+.bar-row .bv b{color:var(--text)}
+.bar-row .bv em{font-style:normal;color:var(--muted);font-size:10px;margin-left:3px}
+.list28{display:flex;flex-direction:column;gap:0;align-content:start;flex:1}
+.i28{display:flex;align-items:center;gap:7px;font-size:11.4px;color:var(--text-2);padding:4px 0;border-bottom:1px dotted #1B232D;min-width:0}
+.i28:hover{color:var(--accent)}
+.i28 .dot{width:5px;height:5px;border-radius:50%;flex:0 0 auto}
+.i28 .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.i28 .m{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap}
+.i28 .tag{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap}
+
+/* donut */
+.donut-wrap{display:flex;align-items:center;gap:14px;flex:1;justify-content:center}
+.donut-box{position:relative;width:148px;height:148px;flex:0 0 auto}
+.donut-box svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.donut-center b{font-family:var(--mono);font-size:24px;line-height:1}
+.donut-center span{font-size:10px;color:var(--muted);margin-top:3px}
+.legend{display:flex;flex-direction:column;gap:8px}
+.lg{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text-2);white-space:nowrap}
+.lg i{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+.lg b{font-family:var(--mono);color:var(--text);font-weight:600;margin-left:auto;padding-left:10px}
+.lg em{font-style:normal;color:var(--muted);font-family:var(--mono);font-size:10px;min-width:36px;text-align:right}
+
+/* month chart */
+.mchart{display:flex;align-items:flex-end;gap:5px;flex:1;min-height:134px;padding-top:10px}
+.mcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;min-width:0}
+.mcol .mv{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.mcol .mb{width:100%;border-radius:3px 3px 0 0;background:#2A3441;min-height:2px}
+.mcol.hot .mb{background:linear-gradient(180deg,var(--accent),rgba(229,72,63,.55))}
+.mcol.hot .mv{color:var(--accent);font-weight:600}
+.mcol .ml{font-family:var(--mono);font-size:8.5px;color:var(--muted);white-space:nowrap;transform:scale(.92)}
+.maxis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+
+/* matrix table */
+table.mx{width:100%;border-collapse:collapse;font-size:11.5px}
+table.mx th,table.mx td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:center}
+table.mx th{color:var(--muted);font-weight:500;font-size:10.5px}
+table.mx th:first-child,table.mx td:first-child{text-align:left;color:var(--text-2);font-weight:500}
+table.mx td{font-family:var(--mono);font-size:12px}
+table.mx td.z{color:#3A4655}
+table.mx td.total,tb.mx th.total{color:var(--text);font-weight:600}
+table.mx td.heat1{background:rgba(229,72,63,.10);color:#F3A7A2}
+table.mx td.heat2{background:rgba(229,72,63,.22);color:#FBD5D2}
+table.mx td.heat3{background:rgba(229,72,63,.36);color:#fff;font-weight:600}
+table.mx tfoot td{border-bottom:none;border-top:1px solid var(--line-2);color:var(--text);font-weight:600}
+
+/* findings */
+.find{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center}
+.find li{display:flex;gap:8px;font-size:11.8px;color:var(--text-2);line-height:1.55}
+.find li b{flex:0 0 auto;font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid rgba(229,72,63,.45);border-radius:3px;padding:0 4px;height:16px;line-height:15px;margin-top:2px}
+.find li em{font-style:normal;color:var(--text);font-weight:600}
+.find li .hi{color:var(--amber);font-family:var(--mono);font-weight:600}
+
+/* toolbar & grid table */
+.toolbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.toolbar input[type=text],.toolbar select{background:var(--panel);border:1px solid var(--line-2);border-radius:5px;color:var(--text);padding:5px 9px;outline:none;min-width:120px}
+.toolbar input[type=text]{min-width:270px}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--accent)}
+.tool-count{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto}
+.tbl-wrap{flex:1;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table.grid{width:100%;border-collapse:collapse;font-size:12px}
+table.grid th{position:sticky;top:0;background:#0F141A;text-align:left;font-weight:600;font-size:11px;color:var(--text-2);padding:8px 9px;border-bottom:1px solid var(--line-2);white-space:nowrap;cursor:pointer;user-select:none;z-index:2}
+table.grid th i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--muted);font-weight:400;line-height:1.15}
+table.grid th.sorted{color:var(--accent)}
+table.grid td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--text-2);white-space:nowrap;vertical-align:middle}
+table.grid tbody tr.job:hover td{background:rgba(255,255,255,.028)}
+table.grid td.ttl{white-space:normal;min-width:280px;color:var(--text);line-height:1.45}
+table.grid td.ttl a{font-weight:500}
+table.grid td.ttl a:hover{color:var(--accent)}
+table.grid td.num,table.grid th.num{text-align:right;font-family:var(--mono);font-size:11.5px}
+table.grid tr.detail{display:none}
+table.grid tr.detail.open{display:table-row}
+table.grid tr.detail td{background:#0D1218;white-space:normal;padding:0 10px 12px 44px}
+.jd{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.jd h5{margin:0 0 4px;font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.02em}
+.jd p{margin:0;font-size:11.5px;color:var(--text-2);line-height:1.7;white-space:pre-line}
+.jd-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px;font-size:11px;color:var(--muted)}
+.jd-foot a{color:var(--accent)}
+.pill{display:inline-block;padding:1px 6px;border-radius:10px;font-size:10.5px;border:1px solid var(--line-2);color:var(--text-2);line-height:1.5;white-space:nowrap}
+.pill.main{color:var(--green);border-color:rgba(63,182,139,.5);background:rgba(63,182,139,.1)}
+.pill.try{color:var(--blue);border-color:rgba(91,141,239,.5);background:rgba(91,141,239,.1)}
+.pill.up{color:var(--amber);border-color:rgba(242,160,61,.5);background:rgba(242,160,61,.1)}
+.pill.no{color:#A9B4C2;border-color:var(--line-2);background:rgba(255,255,255,.02)}
+.pill.lock{color:#8A5A57;border-color:rgba(229,72,63,.3);background:rgba(229,72,63,.06)}
+.pill.c27{color:#8A5A57;border-color:rgba(229,72,63,.3);background:rgba(229,72,63,.06)}
+.pill.c28{color:var(--green);border-color:rgba(63,182,139,.47);background:rgba(63,182,139,.08)}
+.pill.c28d{color:var(--blue);border-color:rgba(91,141,239,.45);background:rgba(91,141,239,.08)}
+.pill.cnone{color:var(--amber);border-color:rgba(242,160,61,.45);background:rgba(242,160,61,.08)}
+.pill.f{color:#C3CCD8}
+
+/* match view */
+.match-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr .95fr;gap:12px}
+.mcol-wrap{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+.msec{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+.msec h3{margin:0 0 8px;font-size:12.5px;display:flex;align-items:center;gap:7px}
+.msec h3 .cnt{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400}
+.mcard{display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid var(--line);padding:9px 0}
+.mcard:first-of-type{border-top:none;padding-top:0}
+.mcard .mt{font-size:12.5px;color:var(--text);font-weight:600;line-height:1.45}
+.mcard .mt small{display:inline-block;font-weight:400;color:var(--muted);font-family:var(--mono);font-size:10px;margin-left:6px}
+.mcard .mr{font-size:11.3px;color:var(--text-2);line-height:1.55;margin-top:3px}
+.mcard .ma{display:flex;flex-direction:column;align-items:flex-end;gap:5px;white-space:nowrap}
+.mcard .ma a{font-size:11px;color:var(--accent);border-bottom:1px solid rgba(229,72,63,.35)}
+.mcol .pill{font-size:10px}
+.side-card{display:flex;flex-direction:column;gap:9px;min-height:0;overflow:auto}
+.rule{font-size:11.5px;color:var(--text-2);line-height:1.65}
+.rule b{color:var(--text)}
+.rule .hi{color:var(--amber);font-family:var(--mono)}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.btn-s{background:var(--panel-2);border:1px solid var(--line-2);color:var(--text-2);border-radius:5px;padding:4px 8px;font-size:11px;cursor:pointer}
+.btn-s:hover{border-color:var(--accent);color:var(--accent)}
+.stat-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.stat-mini div{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:7px 8px}
+.stat-mini b{display:block;font-family:var(--mono);font-size:18px;line-height:1.2}
+.stat-mini span{font-size:10px;color:var(--muted)}
+
+/* insights */
+.ins-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1.15fr;gap:12px;overflow:auto}
+.ins-col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.stack{display:flex;flex-direction:column;gap:8px}
+.srow{display:grid;grid-template-columns:86px 1fr 24px;align-items:center;gap:8px}
+.srow .sl{font-size:11.5px;color:var(--text-2)}
+.sbar{display:flex;height:20px;border-radius:3px;overflow:hidden;background:var(--panel-2)}
+.sbar i{display:block;height:100%}
+.srow .sv{font-family:var(--mono);font-size:11px;text-align:right;color:var(--text-2)}
+.ins-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ins-list li{font-size:11.8px;color:var(--text-2);line-height:1.6;padding-left:14px;position:relative}
+.ins-list li::before{content:"—";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
+.ins-list b{color:var(--text)}
+.ins-list .hi{color:var(--amber);font-family:var(--mono);font-weight:600}
+
+/* dialog */
+dialog{border:1px solid var(--line-2);border-radius:10px;background:var(--panel);color:var(--text);padding:0;width:min(560px,calc(100vw - 32px));box-shadow:0 24px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.dlg-h h3{margin:0;font-size:14px}
+.dlg-b{padding:14px 16px;font-size:12px;color:var(--text-2);line-height:1.75}
+.dlg-b ul{margin:8px 0 0;padding-left:18px}
+.dlg-b li{margin-bottom:4px}
+.dlg-b a{color:var(--accent);word-break:break-all}
+.dlg-b .close{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+
+@media (max-width:1100px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100vh}
+  .topbar{height:auto;flex-wrap:wrap;padding:8px 12px;gap:6px 12px}
+  .tabs{order:3;width:100%;height:38px;margin-left:0}
+  .view{position:static;display:none;padding:12px}
+  .view.on{display:flex}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .ov-grid,.ov-bot,.match-grid,.ins-grid{grid-template-columns:1fr}
+  .ov-grid,.ov-bot{flex:none}
+  .match-grid,.ins-grid{overflow:visible}
+  .mcol-wrap,.side-card{overflow:visible}
+  .jd{grid-template-columns:1fr}
+  .top-right{font-size:10px;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div class="brand-txt"><b>莉莉丝 42 岗实习雷达</b><span>lilithgames.jobs.feishu.cn / intern</span></div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="页面导航">
+      <button type="button" data-view="overview" class="on">总览</button>
+      <button type="button" data-view="jobs">岗位明细 <span style="font-family:var(--mono);font-size:10px;opacity:.6">42</span></button>
+      <button type="button" data-view="match">匹配建议</button>
+      <button type="button" data-view="insights">结构观察</button>
+    </nav>
+    <div class="top-right">
+      <a class="ghost-btn" href="https://zhangxinyu-2026.github.io/" style="text-decoration:none">← 作品集</a>
+      <button type="button" class="ghost-btn" id="srcOpen">数据来源</button>
+      <span>截至 2026-12-30</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ===== 总览 ===== -->
+    <section class="view on" id="view-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="ov-grid">
+        <div class="card"><div class="card-h"><h3>一级职能分布</h3><span>42 个实习岗</span></div><div class="bars" id="funcBars"></div></div>
+        <div class="card"><div class="card-h"><h3>届别结构</h3><span>标题中的届别标签</span></div><div class="donut-wrap" id="cohortDonut"></div></div>
+        <div class="card"><div class="card-h"><h3>发布节奏</h3><span>2025-03 → 2026-12 · 月新增岗位</span></div><div class="mchart" id="monthBars"></div><div class="maxis"><span>2025 · 03–12</span><span>2026 · 01–12</span></div></div>
+      </div>
+      <div class="ov-bot">
+        <div class="card"><div class="card-h"><h3>届别 × 职能</h3><span>单位：岗 · 颜色越深数量越多</span></div><div id="matrix"></div></div>
+        <div class="card"><div class="card-h"><h3>先看这 5 条</h3><span>从 42 条记录里读出来的结论</span></div><ol class="find" id="findings"></ol></div>
+      </div>
+    </section>
+
+    <!-- ===== 岗位明细 ===== -->
+    <section class="view" id="view-jobs">
+      <div class="toolbar">
+        <input type="text" id="q" placeholder="搜索岗位 / JD 关键词，如 英语、SQL、本地化…">
+        <select id="fFunc"></select>
+        <select id="fCohort"></select>
+        <select id="fCity"></select>
+        <select id="fMatch"></select>
+        <button type="button" class="btn-s" id="reset">重置</button>
+        <span class="tool-count" id="count"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="grid" id="jobsTbl">
+          <thead><tr>
+            <th data-sort="no" style="width:40px">#</th>
+            <th data-sort="title">岗位 / JD</th>
+            <th data-sort="function">职能</th>
+            <th data-sort="city">城市</th>
+            <th data-sort="cohort">届别</th>
+            <th data-sort="date">发布</th>
+            <th data-sort="match">匹配</th>
+            <th style="width:62px">官网</th>
+          </tr></thead>
+          <tbody id="jobsBody"></tbody>
+        </table>
+      </div>
+      <div class="note">点击「岗位」一行可展开职责与要求；匹配标签是基于 2028 届、上海、本科背景的人工规则，不是官方评价。数据为 2026-12-30 招聘官网公开列表，共 42 条。</div>
+    </section>
+
+    <!-- ===== 匹配建议 ===== -->
+    <section class="view" id="view-match">
+      <div class="match-grid">
+        <div class="mcol-wrap" id="matchList"></div>
+        <div class="side-card">
+          <div class="card">
+            <div class="card-h"><h3>筛岗规则</h3><span>先把不能投的排掉</span></div>
+            <div class="rule">
+              <p style="margin:0 0 8px"><b>你的条件：</b>2028 届本科 · 意向上海 · 思想政治教育 · 有内容/数据/活动运营经历。JD 里多数发行岗要求每周 4–5 天、连续 3–4 个月，投前先确认自己的出勤时间。</p>
+              <p style="margin:0"><b>硬门槛三条：</b><br>① 写 <span class="hi">27届</span> 的 17 个全部排除；<br>② 写 <span class="hi">28届</span> 的 10 个 + <span class="hi">28日常</span> 3 个，是 28 届的正式窗口；<br>③ 不写届别的 12 个岗位按 JD 专业/技能判断，其中 <span class="hi">战略分析</span> 明确写「27 届及以后可投」。</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-s" data-filter="28">看 28 届全部（13）</button>
+              <button type="button" class="btn-s" data-filter="main">只看主投（3）</button>
+              <button type="button" class="btn-s" data-filter="27">看 27 届限定（17）</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>一眼看懂的盘面</h3><span>2026-12-30</span></div>
+            <div class="stat-mini" id="matchStats"></div>
+            <div class="note">先投今天新发的 3 个本地化岗，再投 12 月 4 日发的全球创意策略、11 月 19 日发的海外广告投放；战略分析长期开放，可放在同一批。所有岗位链接都来自官网 current 列表。</div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>投递前先补的两件事</h3><span>真实建议</span></div>
+            <ul class="ins-list">
+              <li><b>SLG 体验：</b>你的 4 款游戏里没有 SLG；海外广告投放 JD 写「SLG 玩家和资深游戏玩家优先」，全球创意策略写「SLG、模拟经营玩家优先」。投前玩《万国觉醒》《Whiteout Survival》各 30–60 分钟。</li>
+              <li><b>作品集链接：</b>把《Whiteout Survival 广告拆解 + 30s《万国觉醒》脚本》的 PDF / GitHub 链接附在简历上；全球创意策略 JD 明确要求这三件套。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 结构观察 ===== -->
+    <section class="view" id="view-insights">
+      <div class="ins-grid">
+        <div class="ins-col">
+          <div class="card">
+            <div class="card-h"><h3>城市：上海 40 / 北京 2</h3><span>北京 2 岗都写 27 届</span></div>
+            <div class="bars" id="cityBars" style="gap:10px"></div>
+            <div class="note">对 28 届来说，北京的两个 27 届岗（海外广告创意策划-AI Agent / 海外广告素材策划-北京）都不能投，所以「北京」实际等于 0 个选择。</div>
+          </div>
+          <div class="card" style="flex:1">
+            <div class="card-h"><h3>28 届明确可投 13 岗</h3><span>10 校招储备 + 3 日常 · 点击岗位名看 JD</span></div>
+            <div class="list28" id="list28"></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>职能内部的届别构成</h3><span>堆叠条：27届 / 28校招 / 28日常 / 未标</span></div>
+            <div class="stack" id="funcStack"></div>
+            <div class="note">发行 14 岗里 8 岗是 27 届、6 岗是 28 届校招；28 届的发行机会 = 本地化 3 + 全球创意策略 + 海外广告投放 + 国内 AI 广告投放。</div>
+          </div>
+        </div>
+        <div class="ins-col">
+          <div class="card">
+            <div class="card-h"><h3>JD 关键词词频</h3><span>在 42 份 JD（职责+要求）里出现的岗位数</span></div>
+            <div class="bars" id="kwBars"></div>
+            <div class="note">「游戏」40/42、「沟通」25/42、「数据」23/42、「AI」21/42；SQL 6、Python 10、Excel 4——会 Excel/数据看板能讲，SQL/Python 是数据分析岗的硬门槛。</div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>发布节奏：12 月是全年峰值</h3><span>10/42 岗 · 23.8%</span></div>
+            <ul class="ins-list">
+              <li><b>12 月新增 10 岗</b>，为全年最高；其中<span class="hi"> 12-30 一天 3 个本地化岗</span>，12-04 全球创意策略，11-19 海外广告投放。</li>
+              <li><b>全年 42 岗从 2025-03 跨到 2026-12</b>：老岗长期挂着（最早 2025-03 的关卡策划），新岗集中在最近 30 天——列表里的岗位不等于都刚发。</li>
+              <li><b>28 届可投 13 个</b>：10 个校招储备 + 3 个 28 日常；其余 12 个不写届别，其中只有战略分析、系统策划（Warline）、数据分析等少量与文科/数据背景相关。</li>
+              <li><b>17/42（40.5%）只写 27 届</b>：投递前先看标题前缀，别在 27 届岗位上浪费招呼语。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:0">方法：从招聘官网 <a href="https://lilithgames.jobs.feishu.cn/intern/" target="_blank" rel="noopener" style="color:var(--accent)">lilithgames.jobs.feishu.cn/intern/</a> 的 5 页列表接口抓取 42 条岗位，逐条读取 title / description / requirement / job_function / city_list / publish_time。匹配标签为人工规则（按 2028 届 + 上海 + 本科背景），不是官方匹配结果。</div>
+    </section>
+  </main>
+</div>
+
+<dialog id="srcDlg">
+  <div class="dlg-h"><h3>数据来源与口径</h3><button type="button" class="close" id="srcClose" aria-label="关闭">×</button></div>
+  <div class="dlg-b">
+    <p style="margin:0 0 6px"><b>来源：</b><a href="https://lilithgames.jobs.feishu.cn/intern/" target="_blank" rel="noopener">莉莉丝游戏实习生招聘官网（lilithgames.jobs.feishu.cn/intern/）</a></p>
+    <p style="margin:0 0 6px"><b>抓取时间：</b>2026-12-30 · 列表共 42 条（5 页 × 10 条，最后一页 2 条）</p>
+    <p style="margin:0 0 6px"><b>字段：</b>岗位标题、职责描述、任职要求、一级/二级职能、城市、发布日期、岗位 id</p>
+    <p style="margin:0 0 6px"><b>届别口径：</b>按标题前缀归类——「27届校招储备」17 个、「28届校招储备」10 个、「28日常」3 个、未标届别 12 个。</p>
+    <p style="margin:0 0 6px"><b>匹配口径：</b>由作者按自身条件（2028 届、上海、本科、内容/数据经历）人工标注：主投 3 / 可试 4 / 需补技能 2 / 不匹配 16 / 27届限定 17。不代表官方筛选结果。</p>
+    <p style="margin:0"><b>文件：</b><a href="data/jobs.json" download>data/jobs.json</a>（清洗后的 42 条明细） · <a href="https://github.com/zhangxinyu-2026/lilith-intern-review" target="_blank" rel="noopener">GitHub 仓库</a></p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+const JOBS = [{"id":"7725035974144870710","title":"【28届校招储备】本地化外包管理实习生","short":"本地化外包管理实习生","cohort":"28届校招","function":"发行","sub":"本地化","city":"上海","cityCode":"上海","date":"2026-12-30","url":"https://lilithgames.jobs.feishu.cn/intern/position/7725035974144870710/detail","desc":"1.译者测试与入库：跟进全球译者的翻译测试、评审反馈、合同签署及入库流程。\n2.资源池管理：维护译者及供应商信息，定期汇总合作数据及项目反馈，协助资源评估与分级。\n3.项目资源支持：协助 LPM 匹配各项目所需的本地化资源，跟进档期及紧急需求。\n4.结算管理：协助完成译者及供应商的月度费用核对与结算工作。","req":"1.本科或研究生在读，语言类、翻译等相关专业优先。\n2.对游戏及本地化行业感兴趣，具备跨文化沟通意识。\n3.英语读写能力良好，能够独立与海外译者进行日常沟通及商务邮件往来。\n4.逻辑清晰，沟通主动，严谨细致，具备良好的执行力及多任务处理能力。\n\n加分项\n1.具有海外学习或生活经历，或掌握英语以外的其他外语。\n2.善于运用 AI 及自动化工具。熟悉 Excel 等办公软件，具备一定的数据整理与分析能力。","match":"可试"},{"id":"7725033540274227519","title":"【28届校招储备】本地化项目管理实习生","short":"本地化项目管理实习生","cohort":"28届校招","function":"发行","sub":"本地化","city":"上海","cityCode":"上海","date":"2026-12-30","url":"https://lilithgames.jobs.feishu.cn/intern/position/7725033540274227519/detail","desc":"1. 需求跟进与交付：跟进游戏本地化日常需求，负责语言包评估、任务派发、进度追踪及译者答疑，确保按排期交付。\n2. 质量管理：协助本地化项目经理（LPM）把控本地化质量，跟进数据追踪、问题溯源，并推动调优方案落地。\n3. 资产管理：负责术语库、语料库、风格指南等本地化资产的整理与维护。\n4. 沟通协作：对接内部研发、发行团队及外部供应商，确保跨部门信息对齐与需求顺畅落地。\n5. AI 应用：学习并使用 AI Agent 工具，并逐步搭建为可复用的工作流。","req":"1. 本科及以上学历在读，语言类专业优先；具备优秀的中英双语沟通与书写能力，英语可作为工作语言。\n2. 对 AI 技术有浓厚兴趣，了解市面常用的 Agent 工具\n3. 热爱游戏，有持续的游戏经历；请在简历中注明常玩品类、代表作品及累计游玩时长。\n4. 逻辑清晰，执行力强，具备良好的多线程工作处理能力。\n5. 实习时间充裕，每周出勤 5 天，至少连续实习 3 个月。","match":"可试"},{"id":"7725011248810854665","title":"【28届校招储备】本地化多语言LQA实习生","short":"本地化多语言LQA实习生","cohort":"28届校招","function":"发行","sub":"本地化","city":"上海","cityCode":"上海","date":"2026-12-30","url":"https://lilithgames.jobs.feishu.cn/intern/position/7725011248810854665/detail","desc":"1. 项目统筹与交付管理\n统筹多项目、多语言 LQA 需求与排期，协调内外部资源，管控项目进度与风险，确保测试按期完成，覆盖范围及交付质量符合预期。\n2. 缺陷管理与质量分析\n汇总并研判人工测试或 AI 检测发现的问题，协调相关团队推进缺陷修复与回归验证。定期开展项目质量复盘，分析共性问题及成因，提出针对性改进建议。\n3. 流程优化与工具提效\n持续识别测试及项目协作中的效率瓶颈，探索 AI 及自动化工具的应用，推动工作流程标准化，提升交付效率。","req":"1. 语言类、翻译类或相关专业在读，英语读写能力良好，具备跨文化理解能力。\n2. 热爱游戏，熟悉多品类游戏机制、术语及表达习惯。请在简历中注明常玩品类、代表作品及累计游玩时长。\n3. 逻辑清晰，沟通主动，严谨细致，具备良好的统筹协调及多任务管理能力。\n4. 对游戏本地化有浓厚兴趣，具备较强的工具使用意识与自主学习能力。\n\n【加分项】\n1. 英语听说流利，能够独立与外部资源开展需求沟通及项目协作。\n2. 掌握阿语、泰语、俄语、德语、波兰语等小语种，具备复合语种能力者优先。\n3. 具备海外学习、生活经历或游戏翻译、本地化测试、项目管理相关经验。\n4. 熟悉 Jira、Meego 等项目管理工具，有 AI 工具应用或流程自动化经验。\n\n*仅限预计2027.8-2028.7毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"需补技能"},{"id":"7722748171546396982","title":"Agent 算法工程实习生","short":"Agent 算法工程实习生","cohort":"未标届别","function":"技术","sub":"算法模型","city":"上海","cityCode":"上海","date":"2026-12-24","url":"https://lilithgames.jobs.feishu.cn/intern/position/7722748171546396982/detail","desc":"参与游戏业务相关的大模型 Agent 的研发与优化，重点负责 Agent 评估体系建设。\n1. 评测集建设：基于真实业务与历史案例，完成样本筛选、标注和清洗，确保判定依据明确、无答案泄漏；\n2. 评测工具开发：搭建可复现的离线回放环境，支持不同模型、提示词、知识库和工具配置的对比实验；\n3. 指标设计与实验分析：围绕漏判、误判、成功率、稳定性和成本设计指标，区分真实提升与随机波动，形成可靠结论；\n4. 模型裁判校准：对比模型评分与人工标注结果，识别并修正裁判偏差；\n5. 失败案例分析：基于 Agent 运行记录，定位提示词、知识、工具调用和流程中的问题，参与优化并验证效果；\n6. 线上效果跟踪：参与线上指标监测，将失败案例沉淀为评测样本，持续完善评测集。","req":"1. 计算机、人工智能、数学、统计等相关专业，本科及以上在读；\n2. 熟练使用 Python，熟悉 Linux、Git 和 SQL，具备良好的测试与代码维护习惯；\n3. 掌握机器学习和概率统计基础，理解数据泄漏、抽样偏差和随机波动等问题，能够设计对照实验；\n4. 了解大模型与 Agent 的基本原理，包括提示词、工具调用、检索和工作流编排，具有相关项目实践；\n5. 熟练使用 Claude Code、Cursor 等 AI 编程工具，能够审查、验证并修正其生成的代码，对交付质量负责；\n6. 工作严谨，责任心强，具备深入分析案例和独立排查问题的能力，能够持续推动复杂问题的解决；\n7. 具备良好的技术写作能力，能够清晰阐述实验过程、结论与局限；\n8. 每周到岗 4 天以上，连续实习 3 个月以上。\n\n优先条件\n1. 有 Agent 评测、模型裁判、评测集建设或数据标注质检经验；\n2. 独立完成过从需求到可用成果的完整项目，代码可查阅；\n3. 有模型、Agent 或服务的上线与效果跟踪经验；\n4. 有开源贡献，或 CSP / NOI / ICPC 等算法竞赛奖项；\n5. 热爱游戏，了解游戏业务或广告投放。","match":"不匹配"},{"id":"7722446918811158847","title":"【28届校招储备】研发效能实习生","short":"研发效能实习生","cohort":"28届校招","function":"技术","sub":"技术","city":"上海","cityCode":"上海","date":"2026-12-23","url":"https://lilithgames.jobs.feishu.cn/intern/position/7722446918811158847/detail","desc":"1. 参与游戏研发效能工具的设计、开发与维护，涵盖版本管理、持续集成、自动化构建及研发协作等方向。\n2. 探索 AI 在游戏研发流程中的应用，参与 AI Agent、智能化工具及自动化工作流的建设。\n3. 深入了解程序、美术、策划等团队的需求与痛点，开发自动化工具，提升研发效率。\n4. 参与客户端工具、后端服务及相关平台的开发与优化，提升系统稳定性与用户体验，完善技术文档及工程规范。","req":"1. 数学、计算机、软件工程、信息技术等相关专业在读。\n2. 具备扎实的计算机基础，了解操作系统、计算机网络等基本原理，具备一定的问题分析与排查能力。\n3. 掌握至少一门编程语言（Go、Python、JavaScript/TypeScript、Rust、C# 等），了解版本管理、代码评审及持续集成等开发流程。\n4. 具备良好的工程意识，关注代码质量、系统稳定性及可维护性，能够主动验证开发结果。\n5. 能够运用 AI 工具辅助学习与开发，具备独立思考及验证 AI 生成内容的能力。\n6. 具备良好的沟通协作能力与服务意识，善于换位思考，踏实负责、主动反馈，对新技术保持好奇心。\n7. 可连续实习3个月及以上，每周到岗4–5天。\n\n加分项\n1. 有团队协作、开源社区或实验室项目经历。\n2. 有面向实际用户的工具开发及迭代经验。\n3. 有 Claude Code、Codex、Cursor 等 AI 编程工具实践经验，了解 AI Agent、MCP、Skills 等技术。\n4. 熟悉 Git、Jenkins，或了解 Unity、UE 等游戏引擎及研发流程。\n5. 有良好的技术分享与知识沉淀习惯。\n6. 热爱游戏，对研发效能及 AI 技术有持续兴趣。\n\n仅限预计2027年12月至2028年12月毕业的在校生投递，实习表现优秀者有机会转正留用。","match":"不匹配"},{"id":"7722390580080920859","title":"【28届校招储备】算法实习生","short":"算法实习生","cohort":"28届校招","function":"技术","sub":"算法模型","city":"上海","cityCode":"上海","date":"2026-12-23","url":"https://lilithgames.jobs.feishu.cn/intern/position/7722390580080920859/detail","desc":"职位描述\n1. 负责LLM与Agent技术在游戏公司内部业务场景的落地，独立完成需求拆解、方案设计、开发上线及持续迭代。\n2. 设计与构建Agent系统，涵盖任务规划、记忆管理、工具调用、多Agent协作、Agent Harness及评测体系建设。\n3. 运用Prompt Engineering、Context Engineering、RAG等技术，持续优化模型输出质量与业务适配性。\n4. 跟踪并探索Agent Skills、Computer Use、MCP等前沿技术，推动业务落地，沉淀可复用的基础设施与工具。","req":"1. 2028届硕士及以上学历，计算机、人工智能、数学、统计学、软件工程等相关专业。\n2. 熟练掌握Python，具备良好的工程开发能力，熟悉Linux、Git、Docker、后端服务开发及常用数据库。\n3. 熟悉主流大模型的能力边界与适用场景，具备模型选型及应用优化能力。\n4. 深入理解Agent架构、工具调用、Agent Harness、Skills及多Agent协作等机制，具备完整的Agent系统设计与开发经验。\n5. 具备良好的逻辑思维、技术调研与沟通协作能力，自驱力强，能独立拆解复杂问题并推动方案落地。\n\n加分项\n1. 有异步编程、高并发或分布式系统开发经验。\n2. 有LLM微调（SFT、RLHF、DPO等）或分布式训练经验。\n3. 有LLM/Agent评测集或自动化评测体系建设经验。\n4. 有高质量开源贡献、顶会论文或相关竞赛获奖经历。\n5. 具备Web前端开发能力，能独立搭建Demo或内部工具。\n6. 热爱游戏，对LLM与Agent在游戏领域的应用有深入思考。\n\n*仅限预计27年12月--28年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"不匹配"},{"id":"7721668221161507091","title":"【27届校招储备】海外广告创意策划实习生（AI Agent方向）","short":"海外广告创意策划实习生（AI Agent方向）","cohort":"27届","function":"发行","sub":"发行","city":"北京","cityCode":"北京","date":"2026-12-21","url":"https://lilithgames.jobs.feishu.cn/intern/position/7721668221161507091/detail","desc":"1. 负责SLG游戏广告素材的AI辅助生产与流程优化，结合游戏特点及海外广告素材需求，探索AI技术在广告创意及素材制作中的落地应用。\n2. 参与AI Agent及自动化工作流的设计、搭建与优化，结合实际业务场景，提升广告素材生产效率及内容质量。\n3. 探索并实践各类AI工具及技术方案，包括但不限于AI视频、图像生成、自动化脚本及多模态模型等，推动AI能力在素材生产全流程中的应用。\n4. 参与广告素材的制作、质量审核及效果分析，结合投放数据及业务反馈，持续优化AI生产管线及产出效果。","req":"1. 本科及以上学历，计算机、人工智能、软件工程、数字媒体等相关专业优先，有较强的AI技术应用兴趣及实践能力。\n2. 有AI工具深度使用经验，熟悉主流大模型及AI应用工具，能够结合实际需求灵活运用AI解决问题，有完整AI项目实践经验者优先。\n3. 具备一定的AI工程实践能力，有AI Agent架构设计、Agent搭建、自动化工作流或AI生产管线搭建经验者优先。\n4. 对游戏及广告素材生产感兴趣，具备良好的学习能力、问题分析能力和跨团队沟通协作能力。\n5. 有游戏经历者优先，熟悉SLG、模拟经营等游戏品类，或对游戏广告素材有一定了解者优先。\n\n备注： 投递请附个人AI相关项目或实践作品，包括但不限于Agent搭建案例、自动化工作流、AI生产管线、AI应用Demo等，并注明本人负责的部分。有实际落地效果或效率提升成果者优先。\n*仅限预计27年3月--27年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7720214249310521663","title":"数据分析实习生","short":"数据分析实习生","cohort":"未标届别","function":"战略","sub":"研究","city":"上海","cityCode":"上海","date":"2026-12-17","url":"https://lilithgames.jobs.feishu.cn/intern/position/7720214249310521663/detail","desc":"1. 为游戏核心业务各环节（研发、运营、发行）提供数据监控、分析及决策支持；\n2. 参与游戏数据分析全过程，包括分析思路梳理、指标与用户标签设计、数据提取与分析、数据可视化及分析报告输出等；\n3. 协助数据分析 AI Agent 的产品开发与迭代，参与业务知识库建设、分析工作流设计、分析效果评估及优化等工作。","req":"1. 思维清晰，逻辑严谨，对数字敏感，善于从数据中发现问题；\n2. 熟练使用 SQL、Python 等数据分析工具，具备良好的数据提取、处理及分析能力，理解相关技术原理；\n3. 具备扎实的统计学基础，熟悉常用统计分析方法及机器学习模型，能够结合实际业务问题选择合适的分析方法，有数据可视化经验者优先；\n4. 具备 AI Agent 相关开发或实践经验，熟悉知识库构建、Prompt 设计、工作流编排、工具调用及工程优化等，有数据分析场景下的 Agent 开发经验者优先；\n5. 热爱游戏，理解游戏的业务逻辑。","match":"需补技能"},{"id":"7715344434087250203","title":"【28届校招储备】全球创意策略实习生","short":"全球创意策略实习生","cohort":"28届校招","function":"发行","sub":"发行","city":"上海","cityCode":"上海","date":"2026-12-04","url":"https://lilithgames.jobs.feishu.cn/intern/position/7715344434087250203/detail","desc":"职位描述\n加入莉莉丝全球发行团队，深度参与千万级产品的全球化推广。你将在导师带教下参与真实项目，成长为独当一面的发行人才。\n1. 研究全球游戏市场趋势、竞品策略与海外用户偏好，为产品的发行方向提供洞察。\n2. 分析产品玩法与核心卖点，参与制定产品面向全球市场的定位与整体包装方案。\n3. 负责创意内容的策划与落地，善用 AI 工具提升创意产出的效率与质量，并对投放效果负责。\n4. 结合投放数据与用户反馈持续复盘，优化产出策略，沉淀可复用的方法论。","req":"职位要求\n1. 本科及以上，专业不限；聪明，学习能力强，逻辑清晰。\n2. 资深游戏玩家，端游（PC、主机）与手游均有长期深度体验，对玩法和用户有独立见解；SLG、模拟经营玩家优先。\n3. 对创意内容和流行文化敏感，具备良好的文字表达能力和审美。\n4. 英语读写熟练，长期关注海外社交媒体和内容平台。\n5. 可在上海连续实习 4 个月以上，每周到岗 4 天以上。\n加分项：善于运用 AI 工具提升工作效率；有内容创作或海外留学经历。\n投递请附：游戏经历、一条游戏广告的拆解分析、一条自拟的策略游戏玩法广告脚本。\n*仅限预计 27 年 11 月至 28 年 11 月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"主投"},{"id":"7714989126801918244","title":"AIGC实习生","short":"AIGC实习生","cohort":"未标届别","function":"艺术","sub":"TA","city":"上海","cityCode":"上海","date":"2026-12-03","url":"https://lilithgames.jobs.feishu.cn/intern/position/7714989126801918244/detail","desc":"1. 负责AIGC应用相关的低成本微调、小样本训练，搭建管线等。\n2. 负责整体AIGC的前沿动态跟进、技术实践和场景落地。\n3. 调研项目需求，提出并实现算法优化与应用方案。","req":"1. 2028届毕业生，本科及以上学历，软件工程/计算机/信息技术/人工智能等相关专业在读优先。\n2. 对AIGC有浓厚兴趣。\n3. 扎实的数学基础，良好的中英文文献阅读能力。\n4. 具有良好的编程知识，熟悉c++/python语言。\n5. 熟悉AI绘图基本技能，如Stable Diffusion算法、LoRA训练及ControlNet使用，理解其原理。\n6. （必须项）有comfyui 使用经验，能独立训练Lora模型。\n7. (必须项)  需要有良好的美术审美，对不同游戏美术风格有自己的见解。\n8. （加分项）有绘画经验者优先。\n9. （加分项）有Unity/UE等游戏引擎使用经验者优先。\n10.（加分项）有AIGC管线落地/agent搭建经验者优先","match":"不匹配"},{"id":"7713857819103922468","title":"声音设计实习生","short":"声音设计实习生","cohort":"未标届别","function":"艺术","sub":"音频","city":"上海","cityCode":"上海","date":"2026-11-30","url":"https://lilithgames.jobs.feishu.cn/intern/position/7713857819103922468/detail","desc":"1.游戏音频音效资源的设计，制作，封装，挂接和测试\n2.协助组内项目进行语音文本内容的确认，监棚，回收和资料整理\n3.协助音频设计师进行项目整体跑测，问题记录及效果优化","req":"1.熟练掌握至少一个DAW软件（Cubase、Reaper、Protools等）\n2.了解Fmod/Wwise等音频引擎和Unity等游戏引擎\n3.通过素材库，拟音，合成器等各种方式完成音效制作\n4.对游戏配音有兴趣和热情，并能够协助进行语音情绪，质量等维度的把控","match":"不匹配"},{"id":"7711196483551234331","title":"【27届校招储备】特效实习生","short":"特效实习生","cohort":"27届","function":"艺术","sub":"特效","city":"上海","cityCode":"上海","date":"2026-11-23","url":"https://lilithgames.jobs.feishu.cn/intern/position/7711196483551234331/detail","desc":"1.学习并参与游戏内3D特效的设计与制作。","req":"1.热爱游戏，具备基本的游戏3D特效认知\n2.美术基础扎实，色彩感觉敏锐，具有一定的手绘能力以及特效设计能力\n3.有较好的沟通及表达能力，有主动意识，责任心强，能够吃苦耐劳，能承受一定压力，保持学习精神。\n4.熟练掌握3Dmax等常用美术软件，对游戏引擎有基本认知\n5.游戏或影视相关专业，美术基础扎实，游戏或影视特效相关学习经历，有实际游戏开发经验尤佳\n6.全勤，至少6个月及以上实习期\n※ 特别说明：简历请务必附带作品","match":"27届限定"},{"id":"7710139904625576233","title":"【28届校招储备】国内AI广告投放实习生","short":"国内AI广告投放实习生","cohort":"28届校招","function":"发行","sub":"UA","city":"上海","cityCode":"上海","date":"2026-11-20","url":"https://lilithgames.jobs.feishu.cn/intern/position/7710139904625576233/detail","desc":"1. 参与国内重点信息流广告平台的投放执行与优化，在指导下学习账户搭建、定向设置、预算与出价调整、素材测试及效果复盘，逐步独立负责部分投放工作。\n2. 负责广告数据的监控、整理与分析，定位消耗、转化及成本等指标的变化原因，为素材迭代和投放策略优化提供依据。\n3. 参与AI投放平台的需求梳理与产品设计，将建计划、素材管理、数据监控、投放诊断及调优等人工流程，沉淀为标准化、自动化的产品功能。\n4. 探索AI在创意分析与生成、投放策略建议、异常诊断、自动调优及复盘报告等环节的应用，设计合理的人机协同与审核机制，并持续评估实际效果。\n5. 与工程、算法及投放团队协作，参与平台原型设计、功能开发、测试验收和迭代优化，推动AI能力真正服务于投放效率与效果提升。\n6. 关注信息流广告及AI行业动态，定期研究同品类游戏的投放策略与创意素材，输出可执行的产品或投放优化建议。","req":"1. 聪明、勤奋、正直、上进，具备较好的专注度、投入度和责任心，愿意深入业务并持续学习。\n2. 热爱游戏，对信息流广告、增长营销及AI产品感兴趣；\n3. 数据敏感，逻辑思维清晰，善于分析和挖掘数据，能够从数据变化中发现问题、提出假设并验证结论。\n4. 具备一定的工程或产品背景，满足以下任一方向即可：\n 工程方向：理解Python、SQL等工具，具备数据处理、脚本开发或API调用能力，能够参与自动化工具及平台功能建设；\n 产品方向：具备需求分析、业务流程梳理、原型设计或项目推进能力，能够将投放问题转化为清晰的产品方案。\n5. 对AI产品及大模型应用有基本了解，能够熟练使用AI工具提升学习、分析、设计或开发效率。\n\n加分项\n1. 有信息流投放、互联网广告、增长营销或游戏相关实习经验。\n2. 有AI应用、广告投放平台、数据平台、自动化工具或互联网产品的设计、开发及项目实践经历。\n3. 熟悉至少一种国内主流信息流广告平台，或有素材分析、投放诊断及效果复盘经验。\n\n*仅限预计27年8月--28年7月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"需补技能"},{"id":"7709719652877109531","title":"【28届校招储备】海外广告投放实习生","short":"海外广告投放实习生","cohort":"28届校招","function":"发行","sub":"UA","city":"上海","cityCode":"上海","date":"2026-11-19","url":"https://lilithgames.jobs.feishu.cn/intern/position/7709719652877109531/detail","desc":"1. 学习广告渠道的投放，对渠道数据及广告创意表现进行分析和总结，对结果负责。\n2. 监控广告数据，定期进行统计分析和数据思考，提高推广效果。\n3. 负责游戏素材的收集、归类和整理，洞悉竞品特性和素材方向，输出调研报告。\n4. 分析游戏玩法和卖点，洞察用户喜好，产出与之对应的广告创意脚本。\n5. 统计、分析市场数据，结合数据输出发行/投放方法改进、优化及迭代方案。","req":"1. 数理逻辑优秀，主动性高，对数据波动敏感，善于理解和分析数据，熟练使用excel，有相关实习经验优先。\n2. 热爱游戏，SLG玩家和资深游戏玩家优先【简历请备注游戏经历 或 投递时完善游戏经历表】。\n3. 具备较强的沟通能力、理解能力，以及跨部门协作能力。\n4. 具备良好的英语能力，有浏览海外社交媒体的习惯，有海外背景/会一门小语种为加分项。\n5. 能够实习至少4个月以上，6个月为佳，尽快到岗，每周全勤的同学优先。\n\n*仅限预计27年8月--28年7月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"主投"},{"id":"7708704771964324146","title":"战略分析实习生","short":"战略分析实习生","cohort":"未标届别","function":"战略","sub":"研究","city":"上海","cityCode":"上海","date":"2026-11-16","url":"https://lilithgames.jobs.feishu.cn/intern/position/7708704771964324146/detail","desc":"1. 关注游戏行业发展动态，对品类前沿方向进行研究探索，为公司立项、投资等决策提供方向性建议，推动相关战略决策的落地与发展；\n2. 通过专业的用户及市场研究方法，基于公司内产品现状，为产品研发发行等重要决策提供事实依据，提升公司产品成功率；\n3. 通过竞品走查、数据分析、人群调研等手段，支持公司产品立项、研发、运营等重要阶段中的研究攻坚项目，协助推动决策落地。","req":"1. 海内外一流大学本科及以上学历，专业不限；\n2. 有丰富的游戏经历，热爱游戏，关注游戏/互联网行业动态；\n3. 勤于思考、善于学习，有责任心、好奇心，乐于接触新鲜事物；\n4. 有较强的自驱力，对自己有比较高的要求并积极主动寻求成长；\n5. 心态开放，乐于接受反馈，有良好的沟通与团队合作能力；\n6. 英语口语水平佳，能够直接进行海外用户的英文访谈与资料研究；\n7. 熟练使用EXCEL、PPT等日常工作软件。\n*注：本岗位为日常实习，请27届及以后毕业的同学投递。","match":"主投"},{"id":"7707129117312960777","title":"【27届校招储备】系统策划实习生-AI Native","short":"系统策划实习生-AI Native","cohort":"27届","function":"产品","sub":"游戏策划","city":"上海","cityCode":"上海","date":"2026-11-12","url":"https://lilithgames.jobs.feishu.cn/intern/position/7707129117312960777/detail","desc":"1. 学习并使用AI Native的工作流，协助导师完成游戏玩法与功能的细化设计，内容补充，开发跟进，以及打磨迭代工作。\n2. 跟进玩法与功能的上线反馈，数据追踪和分析，和导师合作对重点问题展开持续优化。\n3. 在导师的指导下，负责轻量系统的设计和开发落地。\n4. 体验各类竞品，做定向体验和设计分析工作，在导师指导下开展玩法或功能的选型调研和预研。\n5. 在扁平，敏捷，ai native的团队中，与其他策划、美术、程序、测试等团队成员协作，推进功能落地、验收和上线前的调优。","req":"1. 热爱游戏，在RPG、策略游戏、抑或是主流GaaS手游等和项目关联度较高的游戏品类中有比较丰富的游戏经验。\n2. 对游戏设计有基本了解，有游戏策划实习、校园项目、游戏社团、独立 Demo 或相关作品经历者优先。\n3. 对SLG品类有兴趣，主动体验并研究这一领域的头部产品，如 Last War、Whiteout Survival 等，能够感受到这类游戏的乐趣，进而展开体验分析和设计思考。\n4. 有一定的AI工具使用经验，能够Vibe开发工具或demo是加分项。\n5. 乐观积极，愿意投身游戏设计行业。\n\n*校招储备实习，实习期表现优异者有转正机会。","match":"27届限定"},{"id":"7706127370327820598","title":"技术音频实习生","short":"技术音频实习生","cohort":"未标届别","function":"艺术","sub":"音频","city":"上海","cityCode":"上海","date":"2026-11-09","url":"https://lilithgames.jobs.feishu.cn/intern/position/7706127370327820598/detail","desc":"团队介绍：该部门旨在将游戏开发中的公共能力集中并复用，提高研发效率，优化游戏品质，助力莉莉丝成为敏捷、工业化的游戏公司。同时也在不断探索前沿技术，积累属于莉莉丝的技术影响力。\n作为技术音频，你将和团队一起：\n1. 与设计师和技术团队合作，进行音频功能的维护、开发及测试\n2. 开发音频工具，提升音频表现和整合效率\n3. 研究和应用最新的音频技术和工具，提升游戏音频的整体品质\n4. 与技术团队紧密合作，通过技术的手段提升音频表现的上限","req":"我们希望你，热爱游戏。不仅爱玩游戏，也愿意从游戏从业者的角度进行思考，我们期待这样的你：\n1. 计算机科学、音频工程、数字媒体或相关领域的本科及以上学历\n2. 熟练使用FMOD、Wwise或Criware中的至少一款音频中间件，并了解其功能和API\n3. 熟悉Unity或Unreal Engine游戏引擎，具备相关开发经验\n4. 具备良好的编程能力，熟悉至少一种编程语言（如C++、C#、python等）\n5. 熟悉音频处理技术和工具，如EQ、压缩、混响等\n6. 具备良好的沟通能力和团队合作精神，能够有效与其他部门协作\n加分项\n1. 日常使用 AI 编程工具，并且习惯自己验证 AI 给出的结果\n2. 写过自动化测试，比如 pytest、Unity Test Framework\n3. 热爱游戏，喜欢研究游戏背后的实现原理\n4. 有能展示的东西：GitHub、Game Jam 作品、音频插件或工具脚本","match":"不匹配"},{"id":"7705998354740545843","title":"音频设计实习生","short":"音频设计实习生","cohort":"未标届别","function":"艺术","sub":"音频","city":"上海","cityCode":"上海","date":"2026-11-09","url":"https://lilithgames.jobs.feishu.cn/intern/position/7705998354740545843/detail","desc":"1、负责游戏音效资源的设计、制作、封装、挂接与测试\n2、跟进项目各个版本的音频需求开发、跑测、问题记录与效果优化\n3、参与 SLG 类型游戏音频资源的规范化管理与维护，并支持项目长线迭","req":"1、熟练掌握至少一款 DAW 软件（Cubase / Reaper / Pro Tools 等），具备扎实的音频编辑与混音基础\n2、了解 FMOD / Wwise 等音频中间件与 Unity / Unreal 等游戏引擎，理解音频事件、游戏音频参数、状态切换等音频交互机制\n3、能通过素材库、拟音、合成器等多种方式完成音效制作\n4、【加分项】 有游戏音频相关作品集；熟悉 AI 音频工具、批量化音频生产流程","match":"不匹配"},{"id":"7704212666035243318","title":"【28届校招储备】技术美术实习生","short":"技术美术实习生","cohort":"28届校招","function":"艺术","sub":"TA","city":"上海","cityCode":"上海","date":"2026-11-04","url":"https://lilithgames.jobs.feishu.cn/intern/position/7704212666035243318/detail","desc":"1. 工具与管线优化： 独立开发工具组件，优化美术生产管线，提高工作效率，确保生产流程的顺畅。\n2. 性能分析与优化： 分析游戏中的性能瓶颈，制定并实施优化方案，提升游戏的运行效率和用户体验。\n3. Shader 开发与维护： 根据项目需求，编写和维护高效的 Shader，实现复杂的视觉效果，提升产品的技术表现。","req":"1. 大学本科以上学历，2028届及以后毕业。\n2. 备良好的美术审美，能够根据美术要求调整材质效果。\n3. 对基础材质和纹理的编写有基本了解和兴趣。\n4. 热爱游戏，更热爱游戏技术，喜欢研究游戏表现，熟悉基本的游戏渲染管线，了解主流渲染技术。\n5. 有良好的沟通、统筹能力和团队精神，思路清晰、有耐心。\n6. 具有较好的逻辑思维能力，能很好的整理开发文档。\n7. 拥有以下专业技能：\n  ①有一定的Unity工具开发经验，熟悉至少python、c#、c++中的一种，良好代码规范(作品能体现工具开发能力)。\n  ②了解Unity的渲染管线，有shader编写经验，了解图形渲染算法，理解光照原理，掌握CG,HLSL,GLSL任意一种shader语言，良好代码规范(作品附美术效果截图或视频)。\n  ③熟悉版本控制（Git/Perforce）","match":"不匹配"},{"id":"7701602028326504745","title":"【28日常】引擎开发实习生（都市生活模拟）","short":"引擎开发实习生（都市生活模拟）","cohort":"28日常","function":"技术","sub":"引擎","city":"上海","cityCode":"上海","date":"2026-10-28","url":"https://lilithgames.jobs.feishu.cn/intern/position/7701602028326504745/detail","desc":"1.负责Unity 多端项目的性能分析、问题定位与优化方案落地。 \n2.负责若干引擎/底层通用能力的开发与维护：资源管理、加载流程、运行时诊断、通用组件等方向。 \n3.完成渲染相关的优化与效果支持，在保证效果的同时提升运行效率与稳定性。 \n4.开发与迭代工具链/提效工具：性能与日志分析工具、资源规范检查工具、自动化流程脚本等。 \n5.跟进性能与资源规范的落地执行，推动与客户端、TA、美术的协作闭环。","req":"1.计算机或相关专业在读。 \n2.熟悉 C# 基础语法与面向对象思想，编码规范良好。 \n3.具备一定数据结构与算法基础，具备独立排查问题、拆解任务并交付的能力。 \n4.对性能优化 / 图形渲染 / 工具开发方向有兴趣，学习能力强，沟通协作良好。 \n5.英语 CET4 及以上，能阅读英文技术文档。 \n6.每周出勤不少于 4 天。\n\n加分项\n1.有 Unity 项目/游戏开发经验（课程/个人项目/实习均可）。 \n2.有性能分析/优化实践或做过工具开发。 \n3.了解 Lua。\n\n*仅限预计28年毕业的在校生投递","match":"不匹配"},{"id":"7701551171882092810","title":"【27届校招储备】国内AI广告投放实习生","short":"国内AI广告投放实习生","cohort":"27届","function":"发行","sub":"UA","city":"上海","cityCode":"上海","date":"2026-10-28","url":"https://lilithgames.jobs.feishu.cn/intern/position/7701551171882092810/detail","desc":"1. 参与国内重点信息流广告平台的投放执行与优化，在指导下学习账户搭建、定向设置、预算与出价调整、素材测试及效果复盘，逐步独立负责部分投放工作。\n2. 负责广告数据的监控、整理与分析，定位消耗、转化及成本等指标的变化原因，为素材迭代和投放策略优化提供依据。\n3. 参与AI投放平台的需求梳理与产品设计，将建计划、素材管理、数据监控、投放诊断及调优等人工流程，沉淀为标准化、自动化的产品功能。\n4. 探索AI在创意分析与生成、投放策略建议、异常诊断、自动调优及复盘报告等环节的应用，设计合理的人机协同与审核机制，并持续评估实际效果。\n5. 与工程、算法及投放团队协作，参与平台原型设计、功能开发、测试验收和迭代优化，推动AI能力真正服务于投放效率与效果提升。\n6. 关注信息流广告及AI行业动态，定期研究同品类游戏的投放策略与创意素材，输出可执行的产品或投放优化建议。","req":"1. 聪明、勤奋、正直、上进，具备较好的专注度、投入度和责任心，愿意深入业务并持续学习。\n2. 热爱游戏，对信息流广告、增长营销及AI产品感兴趣；\n3. 数据敏感，逻辑思维清晰，善于分析和挖掘数据，能够从数据变化中发现问题、提出假设并验证结论。\n4. 具备一定的工程或产品背景，满足以下任一方向即可：\n 工程方向：理解Python、SQL等工具，具备数据处理、脚本开发或API调用能力，能够参与自动化工具及平台功能建设；\n 产品方向：具备需求分析、业务流程梳理、原型设计或项目推进能力，能够将投放问题转化为清晰的产品方案。\n5. 对AI产品及大模型应用有基本了解，能够熟练使用AI工具提升学习、分析、设计或开发效率。\n\n加分项\n1. 有信息流投放、互联网广告、增长营销或游戏相关实习经验。\n2. 有AI应用、广告投放平台、数据平台、自动化工具或互联网产品的设计、开发及项目实践经历。\n3. 熟悉至少一种国内主流信息流广告平台，或有素材分析、投放诊断及效果复盘经验。\n\n*仅限预计27年1月--27年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7694564038618286377","title":"【27届校招储备】Overseas Community Intern","short":"Overseas Community Intern","cohort":"27届","function":"发行","sub":"发行","city":"上海","cityCode":"上海","date":"2026-10-09","url":"https://lilithgames.jobs.feishu.cn/intern/position/7694564038618286377/detail","desc":"Lilith Games is looking for a passionate and driven Overseas Community Intern to help us grow, engage, and support our global gaming community. The ideal candidate will act as a bridge between our games and players around the world, bringing insights, creativity, and energy to help shape our community strategies and player experiences.\nThis internship is designed as a community talent development program. Interns will gain hands-on experience across the three core foundations of community operations:\nCommunity Engagement & Growth, Creator Collaboration, and Player Sentiment & Communication.\nThrough real projects and mentorship, interns will develop practical skills in these areas and gain a strong understanding of how global gaming communities operate. Based on performance and individual strengths, outstanding interns may have the opportunity to transition into a full-time role and specialize further in one of these areas.\nSuccessful candidates who demonstrate strong performance during the internship may have the opportunity to transition into a full-time role.\n\nResponsibilities:\n1. Community Content & Growth\nManage and grow our presence on key overseas social media platforms (e.g. Discord, X, Reddit, TikTok, YouTube, Facebook, Instagram).\nSupport the creation of high-quality community content such as videos, memes, announcements, event posts, and guides.\nUnderstand overseas content trends and help adapt them into engaging community content.\nCollaborate with internal teams to ensure consistent messaging and community voice across platforms.\n\n2. Creator Collaboration\nSupport creator programs and initiatives that encourage players and influencers to produce content for our games.\nAssist in identifying and communicating with content creators across different platforms.\nLearn how influencer marketing and creator ecosystems work within the gaming industry.\nHelp coordinate creator campaigns, community challenges, and content collaborations.\n\n3. Player Sentiment & Communication\nMonitor player sentiment across community platforms and identify key discussion topics or feedback.\nEngage directly with players through discussions, campaigns, and community activities to strengthen player relationships and trust.\nUnderstand cultural differences across overseas regions and how they influence player expectations.\nAct as a bridge between players and internal teams by summarizing community feedback and insights.\nProvide localization insights and recommendations related to player communication, features, and community initiatives.\n\n4. Project Ownership\nProactively support or contribute to community campaigns, creator events, and player engagement initiatives with your own insight. Take ownership of work that would positively help the player community","req":"1. Avid gamer with a strong passion for gaming communities and player culture.\n2. Strong understanding of overseas social media ecosystems and content trends.\n3. Good content taste and an intuitive sense of what resonates with online audiences.\n4. Interest in content creation, creator ecosystems, or community-driven growth models.\n5. Strong communication skills, both written and verbal.\n6. Comfortable working in a fast-paced, cross-cultural environment.\n7. Logical thinker with the ability to analyze community discussions and sentiment.\n8. Self-motivated, detail-oriented, and eager to learn.\n9. Fluent in English and Mandarin; additional languages are a plus.\n10. Previous community or content experience is a bonus but not required for candidates who demonstrate strong potential.","match":"27届限定"},{"id":"7683785229059918086","title":"技术美术实习生","short":"技术美术实习生","cohort":"未标届别","function":"艺术","sub":"TA","city":"上海","cityCode":"上海","date":"2026-09-10","url":"https://lilithgames.jobs.feishu.cn/intern/position/7683785229059918086/detail","desc":"1. 编写和维护Shader实现美术相关需求、配合美术组提升现有项目技术在产品中的实际表现。\n2. 根据项目及美术生产需求编写工具组件，优化生产管线。\n3. 与美术和技术团队合作，维护材质库以符合性能和视觉要求。\n4. 分析游戏中的性能问题，测试并给出优化标准和方案。","req":"1. 大学本科以上学历，数字媒体、计算机、美术等相关专业。\n2. 具备良好的美术审美，能够理解美术需求并能协同完成落地。\n3. 熟悉美术资产的制作流程。\n4. 热爱游戏，更热爱游戏技术，喜欢思考，熟悉基本的游戏渲染管线，了解主流渲染技术。\n5. 有良好的沟通、统筹能力和团队精神，思路清晰、有耐心。\n6. 具有较好的逻辑思维能力和闭环能力。\n7. 熟悉AI辅助开发流程，对AI工具有较强的亲和力。\n7. 拥有以下专业技能：\n  ①熟悉c#、python或其他编程语言，良好代码规范(作品能体现工具开发能力)\n  ②了解渲染管线光照原理，有shader、HLSL的编写经验，良好代码规范(作品附美术效果截图或视频)\n  ③熟练掌握Maya、Max、Blender等DCC软件\n\n加分项\n1.至少可以全勤实习4个月及以上\n2.有Unity3D或UE4项目开发经验\n3.已经完成过一些个人或学校的项目，尤其是与材质制作相关\n4.有团队协作经验或实习经历\n\n*仅限28届同学投递。","match":"不匹配"},{"id":"7681525899707320619","title":"【28日常】U3D客户端开发实习生（都市生活模拟）","short":"U3D客户端开发实习生（都市生活模拟）","cohort":"28日常","function":"技术","sub":"前端","city":"上海","cityCode":"上海","date":"2026-09-04","url":"https://lilithgames.jobs.feishu.cn/intern/position/7681525899707320619/detail","desc":"1. 负责游戏客户端程序开发。\n2. 根据策划需求实现游戏的系统，交互物，战斗等模块开发和迭代。\n3. 配合服务器完成通讯协议的制定。\n4. 开发以及维护项目中常用的通用组件，保持易用性，提升开发效率。\n5. 完成开发过程中需要的相关工具的开发和迭代。","req":"1. 计算机或者相关专业。\n2. 熟悉Lua语言，了解Lua面向对象的实现更佳。\n3. 熟悉c#或c++语言，理解面向对象相关编程思想，了解编程语言相关特性更佳。\n4. 有良好的数据结构和算法基础。\n5. 有强烈的求知欲，学习能力强，对游戏开发有强烈的热情。\n6. 有实际的游戏开发经验或者实习经历者加分。\n7. 英语CET4及以上水平，能够阅读英文技术文档。\n8. 每周出勤不少于4天。","match":"不匹配"},{"id":"7679707020065655078","title":"【28日常】技术策划实习生（都市生活模拟）","short":"技术策划实习生（都市生活模拟）","cohort":"28日常","function":"产品","sub":"游戏策划","city":"上海","cityCode":"上海","date":"2026-08-30","url":"https://lilithgames.jobs.feishu.cn/intern/position/7679707020065655078/detail","desc":"1. 游戏公共系统设计：\na)参与3C（角色、镜头、操控）、通用交互、装备手持物等公共系统的设计与迭代。\nb)将抽象的体验目标拆解为具体的规则、状态逻辑、配置方案及表现需求。\nc)通过原型制作、配置与实际试玩，验证设计方案的可行性及体验效果。\nd)从具体需求中提炼共性，设计具备扩展性与复用性的系统方案，为更多游戏内容提供支持。\n\n2. 研发流程与工具优化：\na)深入了解策划、程序、美术等不同工种的实际工作内容，发现研发过程中影响效率与质量的问题。\nb)梳理内容生产流程，设计并优化制作规范、配置方式、编辑器及辅助工具。\nc)探索AI、自动化工具及新技术在实际游戏研发中的应用，验证其可行性与实际价值。\nd)跟进工具及流程的实际使用情况，收集使用者反馈，持续优化使用体验。\n3. 跨团队协作与推进：\na)与不同工种的伙伴沟通协作，明确需求目标、实现方案、优先级及验收标准。\nb)持续跟进需求的开发、联调、测试及验收，主动发现并推动解决过程中出现的问题。\n\n注：前两个方向可根据个人兴趣及能力有所侧重，不要求同时具备相关经验。","req":"1. 2028届及以后毕业，全日制本科及以上学历，计算机、软件工程、数字媒体等相关专业。\n2. 热爱游戏，具备设计思维，喜欢探究游戏体验背后的设计逻辑。\n3. 逻辑清晰，善于倾听和沟通，能够提炼需求、拆解问题并清晰表达方案。\n4. 主动性强，耐心细致，具备良好的学习能力，能够借助引擎、脚本或AI工具验证想法。\n\n*加分项\n1. 有独立游戏开发、Game Jam、个人产品或跨专业团队协作经历。\n2. 在游戏交互、UI/UX、编辑器开发、工作流优化或AI应用等领域有实际探索。\n3. 有能够体现个人思考与实践过程的作品、设计文档或项目复盘。","match":"不匹配"},{"id":"7678630224095578419","title":"【27届校招储备】引擎开发实习生（大世界）","short":"引擎开发实习生（大世界）","cohort":"27届","function":"技术","sub":"引擎","city":"上海","cityCode":"上海","date":"2026-08-27","url":"https://lilithgames.jobs.feishu.cn/intern/position/7678630224095578419/detail","desc":"1.负责Unity 多端项目的性能分析、问题定位与优化方案落地。 \n2.负责若干引擎/底层通用能力的开发与维护：资源管理、加载流程、运行时诊断、通用组件等方向。 \n3.完成渲染相关的优化与效果支持，在保证效果的同时提升运行效率与稳定性。 \n4.开发与迭代工具链/提效工具：性能与日志分析工具、资源规范检查工具、自动化流程脚本等。 \n5.跟进性能与资源规范的落地执行，推动与客户端、TA、美术的协作闭环。","req":"1.计算机或相关专业在读。 \n2.熟悉 C# 基础语法与面向对象思想，编码规范良好。 \n3.具备一定数据结构与算法基础，具备独立排查问题、拆解任务并交付的能力。 \n4.对性能优化 / 图形渲染 / 工具开发方向有兴趣，学习能力强，沟通协作良好。 \n5.英语 CET4 及以上，能阅读英文技术文档。 \n6.每周出勤不少于 4 天。\n\n加分项\n1.有 Unity 项目/游戏开发经验（课程/个人项目/实习均可）。 \n2.有性能分析/优化实践或做过工具开发。 \n3.了解 Lua。\n\n*仅限预计27年内毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7673021663253416255","title":"【27届校招储备】文案策划实习生（都市生活模拟）","short":"文案策划实习生（都市生活模拟）","cohort":"27届","function":"产品","sub":"游戏策划","city":"上海","cityCode":"上海","date":"2026-08-12","url":"https://lilithgames.jobs.feishu.cn/intern/position/7673021663253416255/detail","desc":"1. 撰写美术需求，按照项目组已有风格，输出角色/场景等美术需求文档，并且跟进和验收最终的资源。\n2. 设计主线任务，设计游戏世界观及主线剧情，构建具有情感共鸣的沉浸式故事线。\n3. 进行功能包装，将系统玩法转化为故事包装，提高玩家的代入感，以及保证游戏调性的统一。","req":"1. 27年毕业，拥有深厚的文字功底，有作品集证明叙事能力。\n2. 拥有较强的艺术感知能力，具备视听/听觉审美体系，对影视、音乐、建筑、绘画等任一艺术形式有一定的研究。\n3. 热爱游戏，有RPG、大世界游戏、模拟经营类游戏经历最佳。\n\n以下特质会成为你的加分项：\n1. 治愈系创作基因，对温暖治愈的作品有深度共鸣（如 魔卡少女樱、美少女战士、宫崎骏部分作品），能将美好关系的理解转化为游戏情感设计。\n2. 情绪经济洞察者，熟悉当代情绪消费的模式，例如旅游、逛游乐园、参与演唱会、收集周边、潮玩盲盒、剧本杀等，如自己有深度体验更佳。\n3. 青年文化翻译官，对当代年轻人的热词敏感，（如 UGC设计、AI情感陪聊、CP滴滴、Crush心动文化、吃谷消费观、非现充生活图鉴）。擅用潮流符号创作新鲜的、动态的、易被传播的游戏内容（如设计【赛博庙会】融合电子木鱼+盲盒抽签），能做到让年轻玩家直呼【这游戏懂我！】就是终极目的。","match":"27届限定"},{"id":"7672352892715698470","title":"【28届校招储备】客户端开发实习生（AFK Journey）","short":"客户端开发实习生（AFK Journey）","cohort":"28届校招","function":"技术","sub":"前端","city":"上海","cityCode":"上海","date":"2026-08-10","url":"https://lilithgames.jobs.feishu.cn/intern/position/7672352892715698470/detail","desc":"1. 负责游戏客户端程序开发。\n2. 根据策划需求实现游戏的系统，交互物，战斗等模块开发和迭代。\n3. 配合服务器完成通讯协议的制定。\n4. 开发以及维护项目中常用的通用组件，保持易用性，提升开发效率。\n5. 完成开发过程中需要的相关工具的开发和迭代。","req":"1. 计算机或者相关专业。\n2. 熟悉Lua语言，了解Lua面向对象的实现更佳。\n3. 熟悉c#或c++语言，理解面向对象相关编程思想，了解编程语言相关特性更佳。\n4. 有良好的数据结构和算法基础。\n5. 有强烈的求知欲，学习能力强，对游戏开发有强烈的热情。\n6. 有实际的游戏开发经验或者实习经历者加分。\n7. 英语CET4及以上水平，能够阅读英文技术文档。\n8. 每周出勤不少于4天","match":"不匹配"},{"id":"7667782728607811881","title":"【27届校招储备】U3D客户端开发实习生","short":"U3D客户端开发实习生","cohort":"27届","function":"技术","sub":"前端","city":"上海","cityCode":"上海","date":"2026-07-29","url":"https://lilithgames.jobs.feishu.cn/intern/position/7667782728607811881/detail","desc":"1. 负责游戏客户端程序开发。\n2. 根据策划需求实现游戏的系统，交互物，战斗等模块开发和迭代。\n3. 配合服务器完成通讯协议的制定。\n4. 开发以及维护项目中常用的通用组件，保持易用性，提升开发效率。\n5. 完成开发过程中需要的相关工具的开发和迭代。","req":"1. 计算机或者相关专业。\n2. 熟悉Lua语言，了解Lua面向对象的实现更佳。\n3. 熟悉c#或c++语言，理解面向对象相关编程思想，了解编程语言相关特性更佳。\n4. 有良好的数据结构和算法基础。\n5. 有强烈的求知欲，学习能力强，对游戏开发有强烈的热情。\n6. 有实际的游戏开发经验或者实习经历者加分。\n7. 英语CET4及以上水平，能够阅读英文技术文档。\n8. 每周出勤不少于4天\n\n*仅限预计27年内毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7661837840352086335","title":"【27届校招储备】欧美市场营销实习生","short":"欧美市场营销实习生","cohort":"27届","function":"发行","sub":"营销","city":"上海","cityCode":"上海","date":"2026-07-13","url":"https://lilithgames.jobs.feishu.cn/intern/position/7661837840352086335/detail","desc":"1. 协助欧美（美国为重点）市场发行推广落地，包括KOL/内容创作者的筛选、沟通与合作跟进。\n2. 监测目标市场动态及竞品信息，提供市场资讯与创意建议。\n3. 持续关注欧美社媒平台趋势，挖掘新兴触达渠道与内容机会。\n4. 搜集并维护各目标市场红人资源库，关注创意视频趋势与本地梗文化。","req":"1. 【必须】英语口语书面流利，可独立与欧美创作者沟通及撰写合作brief。\n2. 【优先】在欧美留学或生活经历；有KOL合作、内容运营相关实习经验。\n3. 【优先】重度冲浪选手，熟悉欧美平台热点，对红人创意内容有独立判断。\n4. 【优先】自驱力强，沟通清晰，对收集养成类手游有真实热情者优先。\n\n  *仅限预计27年1月--27年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7660083423549737266","title":"【27届校招储备】发行运营实习生","short":"发行运营实习生","cohort":"27届","function":"发行","sub":"发行","city":"上海","cityCode":"上海","date":"2026-07-08","url":"https://lilithgames.jobs.feishu.cn/intern/position/7660083423549737266/detail","desc":"1、协助游戏项目的日常运营工作，包括版本上线、活动执行、渠道合作、资料整理和进度跟进。\n2、参与游戏数据整理与简单分析，关注数据，协助输出各类分析。\n3、收集和整理玩家反馈、社区舆情和竞品信息，帮助团队了解游戏变动。\n4、协助跨部门沟通，与各团队一起推动运营事项落地。","req":"1、本科及以上在读，专业不限，能稳定实习 3 个月以上，每周至少 4 天。\n2、对游戏行业感兴趣，有较强的学习意愿和责任心。\n3、逻辑清晰，表达和文档整理能力较好，能把事情说明白、跟进清楚。\n4、对数据敏感，沟通主动，做事细心，能适应多任务协作。\n5、有游戏经历，了解 SLG品类者优先。\n\n *仅限预计26年10月--27年10月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7657016209020143915","title":"【27届校招储备】服务器开发实习生（UE5射击）","short":"服务器开发实习生（UE5射击）","cohort":"27届","function":"技术","sub":"后端","city":"上海","cityCode":"上海","date":"2026-06-30","url":"https://lilithgames.jobs.feishu.cn/intern/position/7657016209020143915/detail","desc":"1. 与策划和客户端协作，负责游戏功能模块的开发和优化。\n2. 开发维护内部工具链，提高开发效率和稳健性。\n3. 梳理和撰写业务模块技术文档。","req":"1. 2027届毕业生，本科及以上学历。\n2. 熟悉计算机网络，linux操作系统，数据结构，对并发编程有一定理解。\n3. 熟悉redis，了解mongo等nosql语言。\n4. 良好的编程习惯，了解基本的设计原理。\n5. 熟悉c++或golang，有golang使用经验优先。\n6. 热爱游戏，有游戏实习经验或个人游戏作品的优先。","match":"27届限定"},{"id":"7647056637086402858","title":"【27届校招储备】海外广告素材策划实习生-北京","short":"海外广告素材策划实习生-北京","cohort":"27届","function":"发行","sub":"创意制片","city":"北京","cityCode":"北京","date":"2026-06-03","url":"https://lilithgames.jobs.feishu.cn/intern/position/7647056637086402858/detail","desc":"1. 负责海外游戏买量广告的玩法创意内容设计&AI制作，跟进制片内容并保证落地的质量和效果。\n2. 关注行业新兴趋势、竟品动态和用户偏好，结合产品特色，更新迭代创意思路和产出策略。","req":"1. 本科以上学历，具备扎实的设计能力及优秀的审美标准，美术、广告、创意等相关专业优先。\n2. 有素材制作经验，剪辑经验。\n3. 有优秀的表达能力和学习欲望，具备跨部门协作和与供应商进行有效沟通的能力。\n4. SLG/RPG游戏爱好者，steam游戏游玩超过100+，熟悉莉莉丝产品相关内容。\n5. 熟悉数字传播环境，了解流行趋势。\n6. 熟悉各类生产软件者加分。\n \n *仅限预计26年9月--27年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7634436991254186281","title":"风控策略运营实习生","short":"风控策略运营实习生","cohort":"未标届别","function":"产品","sub":"产品","city":"上海","cityCode":"上海","date":"2026-04-30","url":"https://lilithgames.jobs.feishu.cn/intern/position/7634436991254186281/detail","desc":"1、参与游戏内容安全相关的舆情、玩家举报、申诉及风险事件处理，识别典型问题并推动优化。\n2、参与内容安全策略的日常运营与优化，支持策略配置、效果监控与迭代改进。\n3、优化并分析内容安全核心指标体系，通过数据分析与可视化支持业务决策。\n4、参与大语言模型在内容安全场景的应用，包括内容识别、风险标注与智能辅助工具建设。\n5、协同算法、产品及业务团队，推动内容安全机制在游戏中的落地与闭环。","req":"1、本科及以上在校生，计算机、数据、统计、信息安全等相关专业优先。\n2、熟练掌握SQL，能够独立完成复杂查询、数据分析和报表制作，了解数据库基本原理。\n3、具备基础编程能力，对大语言模型应用有兴趣者优先。\n4、具备良好的沟通能力与执行力，能适应多团队协作环境。\n5、每周实习4天及以上，可连续实习3个月及以上。","match":"不匹配"},{"id":"7618157383063963958","title":"【27届校招储备】美宣概念设计实习生","short":"美宣概念设计实习生","cohort":"27届","function":"艺术","sub":"艺术","city":"上海","cityCode":"上海","date":"2026-03-17","url":"https://lilithgames.jobs.feishu.cn/intern/position/7618157383063963958/detail","desc":"1. 负责游戏宣发相关的需求，擅长插画绘制，了解角色以及场景原画 。\n2. 准确理解并修改反馈。\n3. 对角色绘制&画面全局（构图、空间、色调等）都能准确理解以及具备调整的能力。\n4. 主动积极与产品、研发、三维等合作部门良好沟通对接。","req":"1. 具备优秀的游戏美术审美能力。\n2. 美术功底扎实，有良好的绘画技巧，对结构，色彩，空间以及气氛有较强的设计和把握能力。\n3. 有动画，电影，游戏CG等领域的从事经验者优先；能够使用3d建模工具进行作画辅助的优先。\n4. 喜欢游戏，对创造充满激情，有灵活与时俱进的设计思维，丰富的想象力和创新能力，对自己作品有高度要求。\n5. 了解游戏和及游戏市场宣传的要点，具有产品思维。\n6. 自我驱动力强，能不断学习吸收最新动效设计趋势，有较好的学习和总结能力。\n7. 尽责、进取，拥有良好的心态和团队精神，具备优秀的沟通能力，有推进及解决问题的意识和能力。\n\n*仅限预计26年9月--27年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7616694323396331817","title":"【27届校招储备】海外广告投放实习生","short":"海外广告投放实习生","cohort":"27届","function":"发行","sub":"UA","city":"上海","cityCode":"上海","date":"2026-03-13","url":"https://lilithgames.jobs.feishu.cn/intern/position/7616694323396331817/detail","desc":"1. 学习广告渠道的投放，对渠道数据及广告创意表现进行分析和总结，对结果负责。\n2. 监控广告数据，定期进行统计分析和数据思考，提高推广效果。\n3. 负责游戏素材的收集、归类和整理，洞悉竞品特性和素材方向，输出调研报告。\n4. 分析游戏玩法和卖点，洞察用户喜好，产出与之对应的广告创意脚本。\n5. 统计、分析市场数据，结合数据输出发行/投放方法改进、优化及迭代方案。","req":"1. 数理逻辑优秀，主动性高，对数据波动敏感，善于理解和分析数据，熟练使用excel，有相关实习经验优先。\n2. 热爱游戏，SLG玩家和资深游戏玩家优先【简历请备注游戏经历 或 投递时完善游戏经历表】。\n3. 具备较强的沟通能力、理解能力，以及跨部门协作能力。\n4. 具备良好的英语能力，有浏览海外社交媒体的习惯，有海外背景/会一门小语种为加分项。\n5. 能够实习至少4个月以上，6个月为佳，尽快到岗，每周全勤的同学优先。\n\n*仅限预计27年1月--27年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7616673655406070022","title":"【27届校招储备】海外广告素材策划实习生","short":"海外广告素材策划实习生","cohort":"27届","function":"发行","sub":"创意制片","city":"上海","cityCode":"上海","date":"2026-03-13","url":"https://lilithgames.jobs.feishu.cn/intern/position/7616673655406070022/detail","desc":"1. 负责海外游戏买量广告的玩法创意内容设计&AI制作，跟进制片内容并保证落地的质量和效果。\n2. 关注行业新兴趋势、竟品动态和用户偏好，结合产品特色，更新迭代创意思路和产出策略。","req":"1. 本科以上学历，具备扎实的设计能力及优秀的审美标准，美术、广告、创意等相关专业优先。\n2. 有素材制作经验，剪辑经验。\n3. 有优秀的表达能力和学习欲望，具备跨部门协作和与供应商进行有效沟通的能力。\n4. SLG/RPG游戏爱好者，steam游戏游玩超过100+，熟悉莉莉丝产品相关内容。\n5. 熟悉数字传播环境，了解流行趋势。\n6. 熟悉各类生产软件者加分。\n \n *仅限预计27年3月--27年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7602842567524321586","title":"【27届校招储备】技术策划实习生（开放世界/SOC）","short":"技术策划实习生（开放世界/SOC）","cohort":"27届","function":"产品","sub":"技术策划","city":"上海","cityCode":"上海","date":"2026-02-04","url":"https://lilithgames.jobs.feishu.cn/intern/position/7602842567524321586/detail","desc":"1、参与到PC端沙盒MMO开放世界的游戏开发工程中，理解实现原理和生产方案；\n2、深入参与并协助优化开发SOP的制定及优化，分析生产过程中的痛点并提出解决方案；\n3、根据项目组的开发需求和SOP，跟中台部门合作设计，辅助配置、数值计算等生产工作。","req":"1、26或27届毕业生，本科及以上学历，计算机和理工类专业优先；\n2、动手能力强，有技术理解力；\n3、热爱游戏开发，每周至少出勤4天。\n  *仅限预计26年9月--27年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"},{"id":"7559862485647329586","title":"VX实习生","short":"VX实习生","cohort":"未标届别","function":"艺术","sub":"VX","city":"上海","cityCode":"上海","date":"2025-10-11","url":"https://lilithgames.jobs.feishu.cn/intern/position/7559862485647329586/detail","desc":"1.根据UI资源和策划需求，设计2D界面动效。\n2.推进界面动效的落地，资源整理。\n3.熟练运用AE，有运用unity制作界面动效经验的优先。","req":"1.熟练掌握动画运动规律。\n2.熟悉界面动效设计和交互设计的基本原理。\n3.热爱游戏 富于创意。有一定的沟通能力。\n4.熟练掌握AE（包括粒子系统）、Spine、Flash等2D动效软件。\n5.动画/游戏美术相关专业本科及以上，一周出勤四天优先。","match":"不匹配"},{"id":"7559786807341877523","title":"系统策划实习生（Warline）","short":"系统策划实习生（Warline）","cohort":"未标届别","function":"产品","sub":"游戏策划","city":"上海","cityCode":"上海","date":"2025-10-11","url":"https://lilithgames.jobs.feishu.cn/intern/position/7559786807341877523/detail","desc":"1.协助导师完成游戏系统与玩法模块的资料整理、竞品研究、功能拆解和文档输出；\n2.协助维护项目内游戏前期系统设计资料，包括新手流程、D1-D7 留存/付费数据追踪、内测反馈汇总、和跨部门任务跟进；\n3.根据明确需求完成表格、文档、对比分析、测试记录等基础策划交付物，保证信息清晰、准确、可追溯；\n4.在导师指导下参与轻量系统或功能点的设计支持工作，包括资料准备、配置检查、测试验证和问题跟进；\n5.与策划、美术、程序、测试等团队成员协作，推动具体执行任务按时落地。","req":"1. 校招岗位，不要求正式游戏行业工作经验；有游戏策划实习、校园项目、游戏社团、独立 Demo 或相关作品经历者优先；\n2. 对 SLG 品类有兴趣并愿意深入研究，了解头部 SLG / SLG+X 产品，如 Last War、Whiteout Survival 等，对其核心玩法、成长结构、活动节奏、商业化包装有基本认知；\n3. 热爱游戏，愿意大量体验竞品并主动记录，能够整理玩法流程、系统结构、活动规则、用户体验问题和可参考设计点；\n4. 具备一定 Unity 使用基础，理解基础编辑器操作、Prefab、场景、组件或简单脚本逻辑者优先；\n5.对 AI 工具有一定掌握能力，能使用 AI 辅助完成资料整理、竞品分析、文档草拟、表格处理或基础原型验证。","match":"可试"},{"id":"7511643990753167642","title":"特效实习生（Dislyte）","short":"特效实习生（Dislyte）","cohort":"未标届别","function":"艺术","sub":"特效","city":"上海","cityCode":"上海","date":"2025-06-03","url":"https://lilithgames.jobs.feishu.cn/intern/position/7511643990753167642/detail","desc":"1、学习并参与游戏内3D特效的设计与制作 \n     项目介绍：https://zspd.lilith.com/","req":"1、热爱游戏，具备基本的游戏3D特效认知\n  2、熟悉UE4的粒子系统，具有一定的贴图制作能力，能在Ue引擎下特效的实现工作\n  3、美术基础扎实，色彩感觉敏锐，具有一定的审美能力\n  4、有较好的沟通及表达能力，有主动意识，责任心强，能承受一定压力，保持学习精神\n  5、熟练掌握3Dmax等常用美术软件，对游戏引擎有基本认知 \n  6、游戏或影视相关专业，美术基础扎实，游戏或影视特效相关学习经历，有实际游戏开发经验尤佳 \n  7、全勤实习6个月及以上\n\n     ※ 特别说明：简历请务必附带作品","match":"不匹配"},{"id":"7482981433197316379","title":"【27届校招储备】关卡策划实习生（开放世界/SOC）","short":"关卡策划实习生（开放世界/SOC）","cohort":"27届","function":"产品","sub":"游戏策划","city":"上海","cityCode":"上海","date":"2025-03-18","url":"https://lilithgames.jobs.feishu.cn/intern/position/7482981433197316379/detail","desc":"1. 负责一部分关卡设计，包括原型、设计案、结构搭建、交互物设计和放置、机制和玩法设计等。\n2. 完成关卡的制作，跟进功能、资源，使用Unity和其他策划工具制作关卡所需数据和配置，进行关卡的调试上线。\n3. 参与和其他小组和部门如系统、战斗、世界观、美术、程序等跨部门沟通协调工作。","req":"1. 优秀的逻辑思维能力、学习能力、沟通能力、主动。\n2. 热爱游戏，游戏经历丰富，对于游戏设计有自己的理解与看法。\n3. 对基础的游戏开发流程有一定的了解。\n4. 掌握基本的构图常识，有一定的审美。\n5. 丰富开放世界游戏经验的优先考虑。\n6. 有游戏引擎，尤其是Unity引擎经验优先考虑。\n7. 工业设计、建筑、景观园林专业加分。\n8. 每周工作5天优先考虑，稳定实习3个月以上的优先考虑。\n  *仅限预计26年9月--27年12月毕业的在校生投递，实习表现优秀者将有机会转正留用。","match":"27届限定"}];
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+const COHORT_ORDER = ['27届','28届校招','28日常','未标届别'];
+const COHORT_COLOR = {'27届':'#5B6675','28届校招':'#3FB68B','28日常':'#5B8DEF','未标届别':'#F2A03D'};
+const COHORT_CLASS = {'27届':'c27','28届校招':'c28','28日常':'c28d','未标届别':'cnone'};
+const MATCH_CLASS = {'主投':'main','可试':'try','需补技能':'up','27届限定':'lock','不匹配':'no'};
+const FUNC_ORDER = ['发行','艺术','技术','产品','战略'];
+
+function countBy(arr, key){
+  const o = {};
+  arr.forEach(x => { const k = key(x); o[k] = (o[k]||0)+1; });
+  return o;
+}
+
+/* ===== tabs ===== */
+function go(v){
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'view-' + v));
+  try { history.replaceState(null, '', '#' + v); } catch(e){}
+}
+$$('#tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+if(location.hash){ const hv=location.hash.slice(1); if(document.getElementById('view-'+hv)) go(hv); }
+
+/* ===== overview ===== */
+(function overview(){
+  const n = JOBS.length;
+  const nSh = JOBS.filter(j=>j.city==='上海').length;
+  const nBj = n - nSh;
+  const n27 = JOBS.filter(j=>j.cohort==='27届').length;
+  const n28 = JOBS.filter(j=>j.cohort==='28届校招'||j.cohort==='28日常').length;
+  const nMain = JOBS.filter(j=>j.match==='主投').length;
+  const nTry = JOBS.filter(j=>j.match==='可试').length;
+  const nUp = JOBS.filter(j=>j.match==='需补技能').length;
+
+  $('#kpis').innerHTML = `
+    <div class="kpi"><div class="k-l">在招实习岗位</div><div class="k-v">${n}</div><div class="k-s">官网列表 5 页全量 · 2026-12-30</div></div>
+    <div class="kpi b"><div class="k-l">上海 / 北京</div><div class="k-v bl">${nSh}<small>/ ${nBj}</small></div><div class="k-s">上海占 ${(nSh/n*100).toFixed(1)}% · 北京 2 岗均 27 届</div></div>
+    <div class="kpi g"><div class="k-l">28 届明确可投</div><div class="k-v gr">${n28}</div><div class="k-s">10 个校招储备 + 3 个 28 日常</div></div>
+    <div class="kpi"><div class="k-l">27 届限定（不可投）</div><div class="k-v acc">${n27}</div><div class="k-s">占全部岗位 ${(n27/n*100).toFixed(1)}%</div></div>
+    <div class="kpi a"><div class="k-l">你的主投</div><div class="k-v am">${nMain}</div><div class="k-s">另有 ${nTry} 个可试 · ${nUp} 个需补技能</div></div>`;
+
+  const f = countBy(JOBS, j=>j.function);
+  const fmax = Math.max(...Object.values(f));
+  $('#funcBars').innerHTML = FUNC_ORDER.map(k=>{
+    const v=f[k]||0;
+    return `<div class="bar-row"><div class="bl">${k}</div><div class="bt"><div class="bf" style="width:${v/fmax*100}%"></div></div><div class="bv"><b>${v}</b><em>${(v/n*100).toFixed(0)}%</em></div></div>`;
+  }).join('');
+
+  const c = countBy(JOBS, j=>j.cohort);
+  const R=54, C=2*Math.PI*R;
+  const segs = COHORT_ORDER.map(k=>({k,v:c[k]||0,color:COHORT_COLOR[k]}));
+  let off=0;
+  const circles = segs.map(s=>{
+    const len = C*(s.v/n);
+    const el = `<circle r="${R}" cx="74" cy="74" fill="none" stroke="${s.color}" stroke-width="19" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}"></circle>`;
+    off += len; return el;
+  }).join('');
+  $('#cohortDonut').innerHTML = `
+    <div class="donut-box">
+      <svg viewBox="0 0 148 148" aria-hidden="true">
+        <circle r="${R}" cx="74" cy="74" fill="none" stroke="#1B2530" stroke-width="19"></circle>
+        ${circles}
+      </svg>
+      <div class="donut-center"><b>${n}</b><span>在招岗位</span></div>
+    </div>
+    <div class="legend">
+      ${segs.map(s=>`<div class="lg"><i style="background:${s.color}"></i>${s.k}<b>${s.v}</b><em>${(s.v/n*100).toFixed(1)}%</em></div>`).join('')}
+    </div>`;
+
+  // month counts
+  const months=[]; let d=new Date(2025,2,1);
+  while(d <= new Date(2026,11,1)){ months.push(d.getFullYear().toString().slice(2)+'-'+String(d.getMonth()+1).padStart(2,'0')); d.setMonth(d.getMonth()+1); }
+  const mc={}; JOBS.forEach(j=>{ const m=j.date.slice(2,7); mc[m]=(mc[m]||0)+1; });
+  const mmax=Math.max(...months.map(m=>mc[m]||0));
+  $('#monthBars').innerHTML = months.map((m,i)=>{
+    const v=mc[m]||0;
+    return `<div class="mcol ${v===mmax?'hot':''}" title="${m}：${v} 个岗位"><div class="mv">${v||''}</div><div class="mb" style="height:${v?Math.max(4,v/mmax*78):2}%"></div><div class="ml">${i%2===0?m.slice(3):''}</div></div>`;
+  }).join('');
+
+  // matrix
+  const mx={}; FUNC_ORDER.forEach(fn=>{ mx[fn]={}; COHORT_ORDER.forEach(c2=>mx[fn][c2]=0); });
+  JOBS.forEach(j=>{ if(mx[j.function]) mx[j.function][j.cohort]++; });
+  const maxCell = Math.max(...FUNC_ORDER.flatMap(fn=>COHORT_ORDER.map(c2=>mx[fn][c2])));
+  function heat(v){ if(!v) return 'z'; const r=v/maxCell; return r>0.66?'heat3':r>0.33?'heat2':'heat1'; }
+  $('#matrix').innerHTML = `<table class="mx"><thead><tr><th>职能</th>${COHORT_ORDER.map(k=>`<th>${k}</th>`).join('')}<th>合计</th></tr></thead><tbody>`+
+    FUNC_ORDER.map(fn=>`<tr><td>${fn}</td>${COHORT_ORDER.map(k=>`<td class="${heat(mx[fn][k])}">${mx[fn][k]||'·'}</td>`).join('')}<td class="total">${FUNC_ORDER.reduce((s,x)=>s+(x===fn?Object.values(mx[fn]).reduce((a,b)=>a+b,0):0),0)}</td></tr>`).join('')+
+    `</tbody><tfoot><tr><td>合计</td>${COHORT_ORDER.map(k=>`<td>${JOBS.filter(j=>j.cohort===k).length}</td>`).join('')}<td>${n}</td></tr></tfoot></table>`;
+
+  const f28 = JOBS.filter(j=>j.cohort==='28届校招' && j.function==='发行').length;
+  const dec = JOBS.filter(j=>j.date.slice(0,7)==='2026-12').length;
+  const ai = JOBS.filter(j=>/ai/i.test(j.desc+j.req+j.title)).length;
+  const data = JOBS.filter(j=>/数据/.test(j.desc+j.req)).length;
+  const today = JOBS.filter(j=>j.date==='2026-12-30').length;
+  $('#findings').innerHTML = `
+    <li><b>01</b><span><em>地点高度集中</em>：<span class="hi">${nSh}/${n}</span> 在上海；北京只有 <span class="hi">${nBj}</span> 个，且都写 27 届——28 届的实际选择几乎都在上海。</span></li>
+    <li><b>02</b><span><em>28 届可投 ${n28} 个，发行占 ${f28} 个</em>：3 个本地化 + 全球创意策略 + 海外广告投放 + 国内 AI 广告投放（后者要求工程或产品背景）。</span></li>
+    <li><b>03</b><span><em>今天新增 ${today} 个本地化岗</em>：12-30 同日发布本地化外包管理 / 项目管理 / 多语言 LQA——28 届最新窗口。</span></li>
+    <li><b>04</b><span><em>发行是最大职能（${f['发行']} 岗）</em>，但 8 个写 27 届；28 届在发行的入口集中在本地化、UA 与全球创意策略。</span></li>
+    <li><b>05</b><span><em>AI 写进一半 JD</em>：${ai}/${n} 份提到 AI、${data}/${n} 份提到数据；AI 工具和数据分析是加分项，不是装饰。</span></li>`;
+})();
+
+/* ===== jobs table ===== */
+const state = { q:'', func:'', cohort:'', city:'', match:'', only28:false, sortKey:'date', sortDir:-1 };
+
+function jobRow(j,i){
+  return `<tr class="job" data-id="${j.id}">
+    <td class="num">${i+1}</td>
+    <td class="ttl"><a href="${j.url}" target="_blank" rel="noopener">${esc(j.title)}</a>${j.match==='主投'?' <span class="pill main">主投</span>':''}${j.match==='可试'?' <span class="pill try">可试</span>':''}${j.match==='需补技能'?' <span class="pill up">需补技能</span>':''}</td>
+    <td><span class="pill f">${esc(j.function)}</span>${j.sub&&j.sub!==j.function?` <span style="color:var(--muted);font-size:10px">${esc(j.sub)}</span>`:''}</td>
+    <td>${esc(j.city)}</td>
+    <td><span class="pill ${COHORT_CLASS[j.cohort]}">${j.cohort}</span></td>
+    <td class="num">${j.date}</td>
+    <td><span class="pill ${MATCH_CLASS[j.match]}">${j.match}</span></td>
+    <td><a href="${j.url}" target="_blank" rel="noopener" style="color:var(--accent)">JD ↗</a></td>
+  </tr>
+  <tr class="detail" data-detail="${j.id}"><td colspan="8">
+    <div class="jd">
+      <div><h5>岗位职责</h5><p>${esc(j.desc)||'—'}</p></div>
+      <div><h5>任职要求</h5><p>${esc(j.req)||'—'}</p></div>
+      <div class="jd-foot"><span>${esc(j.title)} · ${j.city} · ${j.cohort} · 发布 ${j.date}</span><a href="${j.url}" target="_blank" rel="noopener">去莉莉丝官网看原 JD →</a></div>
+    </div>
+  </td></tr>`;
+}
+function bindJobRows(){
+  $$('#jobsBody tr.job').forEach(tr=>{
+    tr.querySelector('td.ttl a').addEventListener('click', e=>{
+      e.preventDefault();
+      const d = document.querySelector(`#jobsBody tr.detail[data-detail="${tr.dataset.id}"]`);
+      if(d) d.classList.toggle('open');
+    });
+  });
+}
+
+function initFilters(){
+  $('#fFunc').innerHTML = `<option value="">全部职能</option>`+FUNC_ORDER.map(x=>`<option value="${x}">${x}</option>`).join('');
+  $('#fCohort').innerHTML = `<option value="">全部届别</option>`+COHORT_ORDER.map(x=>`<option value="${x}">${x}</option>`).join('');
+  $('#fCity').innerHTML = `<option value="">全部城市</option><option>上海</option><option>北京</option>`;
+  $('#fMatch').innerHTML = `<option value="">全部匹配</option><option>主投</option><option>可试</option><option>需补技能</option><option>27届限定</option><option>不匹配</option>`;
+  ['q','fFunc','fCohort','fCity','fMatch'].forEach(id=>{
+    const el=$('#'+id); el.addEventListener(el.tagName==='INPUT'?'input':'change', ()=>{
+      state.only28=false;
+      if(id==='q') state.q=el.value.trim(); else state[id==='fFunc'?'func':id==='fCohort'?'cohort':id==='fCity'?'city':'match']=el.value;
+      renderJobs();
+    });
+  });
+  $('#reset').addEventListener('click',()=>{
+    state.q=''; state.func=''; state.cohort=''; state.city=''; state.match=''; state.only28=false;
+    $('#q').value=''; $('#fFunc').value=''; $('#fCohort').value=''; $('#fCity').value=''; $('#fMatch').value='';
+    renderJobs();
+  });
+}
+function filtered(){
+  const q=state.q.toLowerCase();
+  let list=JOBS.filter(j=>{
+    if(state.only28 && j.cohort!=='28届校招' && j.cohort!=='28日常') return false;
+    if(state.func && j.function!==state.func) return false;
+    if(state.cohort && j.cohort!==state.cohort) return false;
+    if(state.city && j.city!==state.city) return false;
+    if(state.match && j.match!==state.match) return false;
+    if(q && !(j.title+' '+j.function+' '+j.sub+' '+j.desc+' '+j.req).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const k=state.sortKey, dir=state.sortDir;
+  list.sort((a,b)=>{
+    const av = k==='title'?a.short : (a[k]||'');
+    const bv = k==='title'?b.short : (b[k]||'');
+    if(av < bv) return -1*dir;
+    if(av > bv) return 1*dir;
+    return a.date < b.date ? 1 : -1;
+  });
+  return list;
+}
+function renderJobs(){
+  const list=filtered();
+  $('#count').textContent = `显示 ${list.length} / 42 条`;
+  $('#jobsBody').innerHTML = list.map((j,i)=>jobRow(j,i)).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:40px">没有符合条件的岗位</td></tr>`;
+  bindJobRows();
+  $$('#jobsTbl th[data-sort]').forEach(th=>th.classList.toggle('sorted', th.dataset.sort===state.sortKey));
+}
+$$('#jobsTbl th[data-sort]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const k=th.dataset.sort;
+    if(k==='no') return;
+    if(state.sortKey===k) state.sortDir *= -1; else { state.sortKey=k; state.sortDir = (k==='date')?-1:1; }
+    renderJobs();
+  });
+});
+initFilters(); renderJobs();
+
+/* ===== match view ===== */
+(function matchView(){
+  const reasons = {
+    '海外广告投放实习生':'JD 写「简历请备注游戏经历」：数理逻辑、Excel、英语、海外社媒；职责包含素材归类、竞品调研与广告创意脚本。你已有广告拆解 + 30s 脚本附件。',
+    '全球创意策略实习生':'JD 要求附「游戏经历、一条游戏广告拆解、一条自拟的策略游戏玩法广告脚本」——三件套已备好；英语读写、海外社媒、AI 工具都是加分项。',
+    '战略分析实习生':'27 届及以后可投；要求丰富游戏经历、英语口语、Excel/PPT；你的 42 岗数据看板 + 游戏经历能直接讲。',
+    '本地化外包管理实习生':'28 届；英语读写 + Excel 数据整理；语言类优先但非硬门槛，职责含译者资源池分级与月度对账。',
+    '本地化项目管理实习生':'28 届；中英双语、热爱游戏；要求了解 AI Agent 工具、每周出勤 5 天至少 3 个月；简历注明常玩品类、代表作品、累计时长。',
+    '本地化多语言LQA实习生':'28 届；但 JD 写明「语言类、翻译类或相关专业在读」——思政教育背景不满足专业要求；除非有英语/翻译辅修或本地化测试经历，否则放最后。',
+    '系统策划实习生（Warline）':'校招岗不要求正式游戏经验；对 SLG 有兴趣并研究 Last War、Whiteout Survival；需补 SLG 体验后再投。',
+    '数据分析实习生':'硬门槛：SQL、Python、统计；你的 Excel / 数据看板能证明基础，但 SQL/Python 需补。',
+    '国内AI广告投放实习生':'28 届；要求工程（Python/SQL/API）或产品（需求分析/原型）背景，二者满足其一即可；你没有对应背景，先补产品方向（原型/投放流程拆解）更现实。'
+  };
+  const groups = [
+    {key:'主投', cls:'main', title:'JD 与你现有材料直接对口', items:JOBS.filter(j=>j.match==='主投')},
+    {key:'可试', cls:'try', title:'专业不卡死；投前把对应经历补进简历', items:JOBS.filter(j=>j.match==='可试')},
+    {key:'需补技能', cls:'up', title:'有硬门槛或专业门槛，先补再投', items:JOBS.filter(j=>j.match==='需补技能')},
+    {key:'27届限定', cls:'lock', title:'标题含「27届」的岗位不要投', items:JOBS.filter(j=>j.match==='27届限定')}
+  ];
+  $('#matchList').innerHTML = groups.map(g=>{
+    if(g.key==='27届限定'){
+      return `<div class="msec"><h3><span class="pill lock">27届限定</span> <span class="cnt">${g.items.length} 个 · ${g.title}</span></h3>
+        <div class="rule">标题含「27届校招储备」的岗位全部只招 27 届；你是 28 届，投了也会被卡。点右侧按钮查看完整列表。</div>
+        <div class="btn-row"><button type="button" class="btn-s" onclick="window.__lilithFilter('27')">去岗位明细看这 ${g.items.length} 个 →</button></div></div>`;
+    }
+    return `<div class="msec"><h3><span class="pill ${g.cls}">${g.key}</span> <span class="cnt">${g.items.length} 个 · ${g.title}</span></h3>
+      ${g.items.map(j=>`<div class="mcard">
+        <div><div class="mt">${esc(j.short)}<small>${j.function}${j.sub&&j.sub!==j.function?' / '+j.sub:''} · ${j.city} · ${j.cohort}</small></div>
+        <div class="mr">${esc(reasons[j.short]||'')}</div></div>
+        <div class="ma"><span class="pill ${MATCH_CLASS[j.match]}">${j.match}</span><a href="${j.url}" target="_blank" rel="noopener">官网 JD ↗</a></div>
+      </div>`).join('')}
+    </div>`;
+  }).join('');
+
+  const n28=JOBS.filter(j=>j.cohort==='28届校招'||j.cohort==='28日常').length;
+  const nMain=JOBS.filter(j=>j.match==='主投').length;
+  const nDec=JOBS.filter(j=>j.date.slice(0,7)==='2026-12').length;
+  $('#matchStats').innerHTML = `<div><b>${n28}</b><span>28届可投</span></div><div><b>${nMain}</b><span>主投岗位</span></div><div><b>${nDec}</b><span>12月新发</span></div>`;
+})();
+
+/* filter shortcuts from match view */
+window.__lilithFilter = function(type){
+  state.q=''; state.func=''; state.cohort=''; state.city=''; state.match=''; state.only28=false;
+  $('#q').value=''; $('#fFunc').value=''; $('#fCohort').value=''; $('#fCity').value=''; $('#fMatch').value='';
+  if(type==='28'){ state.only28=true; }
+  if(type==='main'){ state.match='主投'; $('#fMatch').value='主投'; }
+  if(type==='27'){ state.cohort='27届'; $('#fCohort').value='27届'; }
+  go('jobs');
+  renderJobs();
+};
+
+/* ===== insights ===== */
+(function insights(){
+  const n=JOBS.length;
+  const city=countBy(JOBS,j=>j.city);
+  const cmax=Math.max(...Object.values(city));
+  $('#cityBars').innerHTML = Object.keys(city).sort((a,b)=>city[b]-city[a]).map(k=>{
+    const v=city[k];
+    return `<div class="bar-row"><div class="bl">${k}</div><div class="bt"><div class="bf" style="width:${v/cmax*100}%"></div></div><div class="bv"><b>${v}</b><em>${(v/n*100).toFixed(1)}%</em></div></div>`;
+  }).join('');
+
+  // 28 届 13 岗
+  const list28=JOBS.filter(j=>j.cohort==='28届校招'||j.cohort==='28日常').sort((a,b)=>a.date<b.date?1:-1);
+  $('#list28').innerHTML=list28.map(j=>`<a class="i28" href="${j.url}" target="_blank" rel="noopener"><i class="dot" style="background:${j.cohort==='28届校招'?'#3FB68B':'#5B8DEF'}"></i><span class="t">${esc(j.short)}</span><span class="m">${j.function} · ${j.date.slice(5)}</span><span class="tag">${j.cohort==='28届校招'?'28校招':'28日常'}</span></a>`).join('');
+
+  // stacked func × cohort
+  const m={}; FUNC_ORDER.forEach(f=>m[f]={}); 
+  JOBS.forEach(j=>{ if(m[j.function]) m[j.function][j.cohort]=(m[j.function][j.cohort]||0)+1; });
+  const fmax=Math.max(...FUNC_ORDER.map(f=>JOBS.filter(j=>j.function===f).length));
+  $('#funcStack').innerHTML = FUNC_ORDER.map(f=>{
+    const total=JOBS.filter(j=>j.function===f).length;
+    const segs=COHORT_ORDER.map(k=>{ const v=m[f][k]||0; return v?`<i style="width:${v/fmax*100}%;background:${COHORT_COLOR[k]}" title="${f} · ${k}：${v}"></i>`:''; }).join('');
+    return `<div class="srow"><div class="sl">${f}</div><div class="sbar">${segs}</div><div class="sv">${total}</div></div>`;
+  }).join('') + `<div class="legend" style="flex-direction:row;flex-wrap:wrap;gap:12px;margin-top:4px">${COHORT_ORDER.map(k=>`<div class="lg" style="font-size:10.5px"><i style="background:${COHORT_COLOR[k]}"></i>${k}</div>`).join('')}</div>`;
+
+  const kws=['游戏','沟通','数据','AI','逻辑','策划','每周','英语','Python','审美','广告','素材','SQL','Excel'];
+  const kc=kws.map(k=>({k, v:JOBS.filter(j=>(j.title+j.desc+j.req).toLowerCase().includes(k.toLowerCase())).length})).sort((a,b)=>b.v-a.v);
+  const kmax=kc[0].v;
+  $('#kwBars').innerHTML=kc.map(x=>`<div class="bar-row"><div class="bl">${x.k}</div><div class="bt"><div class="bf" style="width:${x.v/kmax*100}%;background:linear-gradient(90deg,rgba(91,141,239,.92),rgba(91,141,239,.4))"></div></div><div class="bv"><b>${x.v}</b><em>${(x.v/n*100).toFixed(0)}%</em></div></div>`).join('');
+})();
+
+/* ===== dialog ===== */
+$('#srcOpen').addEventListener('click',()=>$('#srcDlg').showModal());
+$('#srcClose').addEventListener('click',()=>$('#srcDlg').close());
+$('#srcDlg').addEventListener('click',e=>{ if(e.target===$('#srcDlg')) $('#srcDlg').close(); });
+})();
+</script>
+</body>
+</html>
